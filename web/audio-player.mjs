@@ -758,7 +758,21 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
     lastReadingId = article.id; lastCueKey = cue?.key; lastReadingPhase = state.phase;
   }
   let lastIndex = -1, lastStatus = '';
+  let seekPreview = null;
   const session = win.navigator?.mediaSession;
+  function drawTime(position) {
+    if (time) time.textContent = `${formatAudioTime(position)} / ${formatAudioTime(day.duration)}`;
+  }
+  function drawPlaybackPosition(position) {
+    if (seekPreview) return;
+    if (seek) seek.value = String(position);
+    drawTime(position);
+  }
+  function cancelSeekPreview() {
+    if (!seekPreview) return;
+    seekPreview = null;
+    drawPlaybackPosition(reader.state().position);
+  }
   function update(state) {
     const article = day.articles[state.index];
     player.toggleAttribute('data-audio-active', ['loading', 'playing', 'paused'].includes(state.phase));
@@ -768,8 +782,7 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
     stop.disabled = state.phase === 'idle'; speed.value = String(state.rate);
     if (previous) previous.disabled = state.index === 0;
     if (next) next.disabled = state.index === day.articles.length - 1;
-    if (seek) seek.value = String(state.position);
-    if (time) time.textContent = `${formatAudioTime(state.position)} / ${formatAudioTime(state.duration)}`;
+    drawPlaybackPosition(state.position);
     if (fallbackButton) fallbackButton.hidden = state.phase !== 'error';
     let message = '「再生」を押すと、この記事からその日の残りの記事を続けて聴けます。';
     if (state.phase === 'loading') message = '音声を読み込んでいます。';
@@ -800,7 +813,30 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
   listen(previous, 'click', () => reader.previous());
   listen(next, 'click', () => reader.next());
   listen(restart, 'click', () => reader.restart());
-  listen(seek, 'change', () => reader.seekTo(Number(seek.value)));
+  if (seek) {
+    listen(seek, 'input', () => {
+      seekPreview = {position: seek.valueAsNumber};
+      drawTime(seekPreview.position);
+    });
+    listen(seek, 'change', () => {
+      seekPreview = null;
+      reader.seekTo(seek.valueAsNumber);
+    });
+    listen(seek, 'blur', cancelSeekPreview);
+    listen(win, 'pointercancel', event => {
+      if (event.isPrimary) cancelSeekPreview();
+    });
+    listen(win, 'pointerup', event => {
+      if (!event.isPrimary || !seekPreview) return;
+      // A release with no committed change still needs to restore the live position.
+      // Give the range control time to dispatch its native change event first.
+      const released = seekPreview;
+      win.requestAnimationFrame(() => {
+        if (seekPreview === released) cancelSeekPreview();
+      });
+    });
+    cleanups.push(() => { seekPreview = null; });
+  }
   listen(follow, 'change', () => {
     setFollow(follow.checked);
   });

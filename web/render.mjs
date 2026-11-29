@@ -11,6 +11,7 @@ const escapeHtml = (value) => String(value ?? '')
 const escapeAttribute = escapeHtml;
 // Change with the audio UI so newly rendered pages bypass older browser assets.
 const AUDIO_UI_REVISION = '20261127-figure-viewer';
+const AUDIO_PLAYER_REVISION = '20261129-seek-preview';
 const INDEX_SEARCH_REVISION = 'body-retry';
 
 function absolute(path, baseUrl) {
@@ -275,7 +276,7 @@ ${content}
     <p>AIが作成した記事です。重要な情報は参照元もご確認ください。</p>
     <div class="footer-links"><a href="${escapeAttribute(homeUrl)}">記事一覧</a><span aria-hidden="true">·</span><a href="${escapeAttribute(feedUrl)}">RSS</a></div>
   </footer>
-  ${pageClass === 'article-page' ? `<script type="module" src="${escapeAttribute(absolute(`audio-player.js?v=${AUDIO_UI_REVISION}`, baseUrl))}"></script>` : ''}${indexPage ? `<script type="module" src="${escapeAttribute(absolute(`index-search.js?v=${INDEX_SEARCH_REVISION}`, baseUrl))}"></script>` : ''}
+  ${pageClass === 'article-page' ? `<script type="module" src="${escapeAttribute(absolute(`audio-player.js?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}"></script>` : ''}${indexPage ? `<script type="module" src="${escapeAttribute(absolute(`index-search.js?v=${INDEX_SEARCH_REVISION}`, baseUrl))}"></script>` : ''}
 </body>
 </html>
 `;
