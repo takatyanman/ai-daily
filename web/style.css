@@ -409,7 +409,9 @@ body.is-audio-listening .speech-player > .audio-fallback, body.is-audio-listenin
 .audio-listening-zoom::backdrop { background: #1c2c23b8; }
 .audio-listening-zoom-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 7px 12px; border-bottom: 1px solid var(--line); }
 .audio-listening-zoom-title { min-width: 0; margin: 0; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.audio-listening-zoom-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .audio-listening-zoom-toolbar button { flex: 0 0 auto; }
+.audio-listening-zoom-toolbar .audio-listening-zoom-playback { min-width: 76px; }
 .audio-listening-zoom-content { min-width: 0; min-height: 0; overflow: auto; padding: 12px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .audio-listening-zoom-content:focus-visible { outline: 3px solid #668b54; outline-offset: -3px; }
 .audio-listening-zoom-content :is(.source-figure, .story-visual) { margin: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; }

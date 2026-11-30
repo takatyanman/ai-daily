@@ -143,16 +143,20 @@ function watchFigureImages(container) {
   });
 }
 
-function createFigureZoom(doc) {
+function createFigureZoom(doc, togglePlayback) {
   const dialog = doc.createElement('dialog');
   dialog.className = 'audio-listening-zoom';
   dialog.setAttribute('aria-label', '図の拡大と出典');
   dialog.innerHTML = `<div class="audio-listening-zoom-toolbar">
     <h2 class="audio-listening-zoom-title"></h2>
-    <button type="button" class="audio-listening-zoom-close" autofocus>閉じる</button>
+    <div class="audio-listening-zoom-actions">
+      <button type="button" class="audio-listening-zoom-playback" hidden>一時停止</button>
+      <button type="button" class="audio-listening-zoom-close" autofocus>閉じる</button>
+    </div>
   </div><div class="audio-listening-zoom-content" tabindex="0"></div>`;
   const heading = dialog.querySelector('h2');
-  const closeButton = dialog.querySelector('button');
+  const closeButton = dialog.querySelector('.audio-listening-zoom-close');
+  const playbackButton = dialog.querySelector('.audio-listening-zoom-playback');
   const content = dialog.querySelector('.audio-listening-zoom-content');
   let trigger = null;
   function restoreFocus() {
@@ -170,12 +174,22 @@ function createFigureZoom(doc) {
     else { dialog.removeAttribute('open'); restoreFocus(); }
   }
   closeButton.addEventListener('click', close);
+  playbackButton.addEventListener('click', togglePlayback);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   dialog.addEventListener('close', restoreFocus);
   doc.body.append(dialog);
   return {
     dialog,
     get isOpen() { return dialog.hasAttribute('open'); },
+    setPlaybackPhase(phase) {
+      const label = phase === 'paused' ? '再開' : ['playing', 'loading'].includes(phase) ? '一時停止' : '';
+      const hidden = !label;
+      if (playbackButton.hidden !== hidden) {
+        if (hidden && doc.activeElement === playbackButton) closeButton.focus({preventScroll: true});
+        playbackButton.hidden = hidden;
+      }
+      if (label && playbackButton.textContent !== label) playbackButton.textContent = label;
+    },
     show(figure, title, opener) {
       if (dialog.hasAttribute('open')) return false;
       heading.textContent = title;
@@ -615,7 +629,7 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
   const player = doc?.querySelector('[data-speech-player]');
   if (!player || player.dataset.audioReady) return null;
   player.dataset.audioReady = 'true'; player.hidden = false;
-  const figureZoom = createFigureZoom(doc);
+  const figureZoom = createFigureZoom(doc, togglePlayback);
   doc.querySelector('[data-audio-article-root]')?.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target?.closest?.('[data-audio-article-content] .source-image-link');
@@ -636,6 +650,11 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
   const syncStatus = find('[data-audio-sync-status]');
   if (!toggle || !stop || !speed || !progress || !status || !audio) return null;
   let reader = null, fallbackStarted = false, clearReading = () => {}, listeningView = null;
+  function togglePlayback() {
+    if (!reader) return;
+    if (['playing', 'loading'].includes(reader.state().phase)) reader.pause();
+    else void reader.play();
+  }
   const cleanups = [];
   const listen = (node, name, handler) => {
     node?.addEventListener(name, handler);
@@ -776,6 +795,7 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
   function update(state) {
     const article = day.articles[state.index];
     player.toggleAttribute('data-audio-active', ['loading', 'playing', 'paused'].includes(state.phase));
+    figureZoom.setPlaybackPhase(state.phase);
     syncReading(state);
     toggle.disabled = false;
     toggle.textContent = state.phase === 'playing' || state.phase === 'loading' ? '一時停止' : state.phase === 'paused' ? '再開' : state.phase === 'finished' ? 'もう一度聴く' : state.phase === 'error' ? 'もう一度試す' : '再生';
@@ -808,7 +828,7 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
     }
   }
   reader = createAudioReader({audio, articles: day.articles, duration: day.duration, startIndex: currentIndex, onChange: update});
-  listen(toggle, 'click', () => ['playing', 'loading'].includes(reader.state().phase) ? reader.pause() : void reader.play());
+  listen(toggle, 'click', togglePlayback);
   listen(stop, 'click', () => reader.stop());
   listen(previous, 'click', () => reader.previous());
   listen(next, 'click', () => reader.next());
