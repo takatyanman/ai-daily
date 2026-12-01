@@ -150,15 +150,21 @@ function createFigureZoom(doc, togglePlayback) {
   dialog.innerHTML = `<div class="audio-listening-zoom-toolbar">
     <h2 class="audio-listening-zoom-title"></h2>
     <div class="audio-listening-zoom-actions">
+      <button type="button" class="audio-listening-zoom-fit">幅に合わせる</button>
       <button type="button" class="audio-listening-zoom-playback" hidden>一時停止</button>
       <button type="button" class="audio-listening-zoom-close" autofocus>閉じる</button>
     </div>
   </div><div class="audio-listening-zoom-content" tabindex="0"></div>`;
   const heading = dialog.querySelector('h2');
   const closeButton = dialog.querySelector('.audio-listening-zoom-close');
+  const fitButton = dialog.querySelector('.audio-listening-zoom-fit');
   const playbackButton = dialog.querySelector('.audio-listening-zoom-playback');
   const content = dialog.querySelector('.audio-listening-zoom-content');
   let trigger = null;
+  function setFit(fit) {
+    dialog.toggleAttribute('data-fit-figure', fit);
+    fitButton.textContent = fit ? '図を拡大' : '幅に合わせる';
+  }
   function restoreFocus() {
     if (dialog.hasAttribute('open')) return;
     const previous = trigger;
@@ -174,6 +180,7 @@ function createFigureZoom(doc, togglePlayback) {
     else { dialog.removeAttribute('open'); restoreFocus(); }
   }
   closeButton.addEventListener('click', close);
+  fitButton.addEventListener('click', () => setFit(!dialog.hasAttribute('data-fit-figure')));
   playbackButton.addEventListener('click', togglePlayback);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   dialog.addEventListener('close', restoreFocus);
@@ -193,6 +200,7 @@ function createFigureZoom(doc, togglePlayback) {
     show(figure, title, opener) {
       if (dialog.hasAttribute('open')) return false;
       heading.textContent = title;
+      setFit(false);
       content.replaceChildren(cleanListeningClone(figure));
       watchFigureImages(content);
       trigger = opener;

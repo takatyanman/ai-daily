@@ -11,7 +11,7 @@ const escapeHtml = (value) => String(value ?? '')
 const escapeAttribute = escapeHtml;
 // Change with the audio UI so newly rendered pages bypass older browser assets.
 const AUDIO_UI_REVISION = '20261127-figure-viewer';
-const AUDIO_PLAYER_REVISION = '20261130-zoom-playback';
+const AUDIO_PLAYER_REVISION = '20261201-figure-fit';
 const INDEX_SEARCH_REVISION = 'body-retry';
 
 function absolute(path, baseUrl) {
