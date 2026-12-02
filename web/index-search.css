@@ -39,3 +39,18 @@
 .index-search-recovery p { margin: 0 0 6px; }
 .index-search-empty { padding: 20px 0; color: var(--muted); }
 .article-list > .article-card[hidden] { display: none; }
+
+.index-search-excerpt {
+  margin: 10px 0 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid #aab8a9;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.index-search-excerpt-label { margin-inline-end: .6em; color: var(--muted); font-size: 11px; font-weight: 650; }
+.index-search-excerpt mark { background: var(--soft-green); color: var(--green); font-weight: 650; }
+@media (max-width: 640px) {
+  .card-content-main.has-visual .index-search-excerpt { grid-column: 1 / -1; margin-top: 3px; }
+}

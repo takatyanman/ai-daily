@@ -10,11 +10,16 @@ if (form) {
   const count = document.querySelector('[data-index-search-count]');
   const empty = document.querySelector('[data-index-search-empty]');
   const unavailable = document.querySelector('[data-index-search-unavailable]');
-  const normalize = text => text.normalize('NFKC').trim().toLowerCase();
+  const fold = text => text.normalize('NFKC').toLowerCase();
+  const normalize = text => fold(text).trim();
+  const graphemes = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
+    : null;
   const cards = Array.from(document.querySelectorAll('[data-index-search-text]'), card => ({
     card,
     id: card.dataset.indexSearchId,
     text: normalize(card.dataset.indexSearchText),
+    excerpt: card.querySelector('[data-index-search-excerpt]'),
   }));
   let composing = false;
   let bodyState = 'idle';
@@ -30,12 +35,49 @@ if (form) {
       if (!bodies || cards.some(({ id }) => typeof bodies[id] !== 'string')) {
         throw new Error('Article search data does not match the index');
       }
-      bodiesById = new Map(cards.map(({ id }) => [id, normalize(bodies[id])]));
+      bodiesById = new Map(cards.map(({ id }) => {
+        const original = bodies[id].trim();
+        return [id, { original, folded: fold(original) }];
+      }));
       bodyState = 'ready';
     } catch {
       bodyState = 'unavailable';
     }
     if (!composing) filterArticles();
+  }
+
+  function showExcerpt(node, body, term) {
+    if (!node) return;
+    node.hidden = true;
+    if (!term) return;
+
+    // Use normalized offsets for matching, then take the excerpt from the original text.
+    const offset = body.folded.indexOf(term);
+    const segments = graphemes
+      ? Array.from(graphemes.segment(body.original), ({ segment }) => segment)
+      : body.original.match(/\P{M}[\p{M}\uFF9E\uFF9F]*|\p{M}+/gu);
+    let foldedEnd = 0;
+    let first;
+    let last;
+    for (const [index, segment] of segments.entries()) {
+      foldedEnd += fold(segment).length;
+      if (first === undefined && foldedEnd > offset) first = index;
+      if (foldedEnd >= offset + term.length) {
+        last = index + 1;
+        break;
+      }
+    }
+    if (first === undefined || last === undefined) return;
+    const start = Math.max(0, first - 24);
+    const end = Math.min(segments.length, last + 48);
+    const label = document.createElement('span');
+    label.className = 'index-search-excerpt-label';
+    label.textContent = '本文より';
+    const match = document.createElement('mark');
+    match.textContent = segments.slice(first, last).join('');
+    node.replaceChildren(label, start ? '…' : '', segments.slice(start, first).join(''),
+      match, segments.slice(last, end).join(''), end < segments.length ? '…' : '');
+    node.hidden = false;
   }
 
   function filterArticles() {
@@ -49,10 +91,12 @@ if (form) {
     const terms = query ? query.split(/\s+/) : [];
     if (query && bodyState === 'idle') void loadBodies();
     let matches = 0;
-    for (const { card, id, text } of cards) {
-      const body = bodiesById?.get(id) ?? '';
-      card.hidden = !terms.every(term => text.includes(term) || body.includes(term));
+    for (const { card, id, text, excerpt } of cards) {
+      const body = bodiesById?.get(id);
+      const bodyTerms = terms.filter(term => !text.includes(term));
+      card.hidden = bodyTerms.some(term => !body?.folded.includes(term));
       if (!card.hidden) matches += 1;
+      showExcerpt(excerpt, body, card.hidden ? undefined : bodyTerms[0]);
     }
     const loading = Boolean(query) && bodyState === 'loading';
     const label = loading ? '本文を検索中' : `${matches}件`;

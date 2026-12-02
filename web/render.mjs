@@ -12,7 +12,7 @@ const escapeAttribute = escapeHtml;
 // Change with the audio UI so newly rendered pages bypass older browser assets.
 const AUDIO_UI_REVISION = '20261127-figure-viewer';
 const AUDIO_PLAYER_REVISION = '20261201-figure-fit';
-const INDEX_SEARCH_REVISION = 'body-retry';
+const INDEX_SEARCH_REVISION = '20261202-excerpt';
 
 function absolute(path, baseUrl) {
   return new URL(path, baseUrl).href;
@@ -317,6 +317,7 @@ ${entries.map((article, index) => {
               <div class="card-text">
                 <h3><a href="${escapeAttribute(articleUrl(article, baseUrl))}">${escapeHtml(article.title)}</a></h3>
                 ${article.reading?.hook || article.summary ? `<p class="article-summary">${escapeHtml(article.reading?.hook || article.summary)}</p>` : ''}
+                <p class="index-search-excerpt" data-index-search-excerpt hidden></p>
                 <a class="read-link" href="${escapeAttribute(articleUrl(article, baseUrl))}" aria-label="${escapeAttribute(`${article.title}の本文を読む`)}">約${readingMinutes(article)}分で読む<span aria-hidden="true">↗</span></a>
               </div>
               ${indexVisual(article, baseUrl, figure)}
