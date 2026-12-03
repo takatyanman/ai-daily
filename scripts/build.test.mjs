@@ -223,8 +223,8 @@ test('index search starts hidden and uses escaped public metadata without adding
  assert.ok(index.includes('data-index-search-unavailable hidden'));
  assert.ok(index.includes('<button type="button" data-index-search-retry hidden>本文検索を再試行</button>'));
  assert.ok(index.includes('<p class="index-search-excerpt" data-index-search-excerpt hidden></p>'));
- assert.ok(index.includes(`src="${context.baseUrl}index-search.js?v=20261202-excerpt"`));
- assert.ok(index.includes(`href="${context.baseUrl}index-search.css?v=20261202-excerpt"`));
+ assert.ok(index.includes(`src="${context.baseUrl}index-search.js?v=20261203-excerpt-reuse"`));
+ assert.ok(index.includes(`href="${context.baseUrl}index-search.css?v=20261203-excerpt-reuse"`));
  assert.ok(!index.includes(article.body.split('\n\n')[0]));
  assert.ok(!body.includes('index-search.js')&&!body.includes('data-index-search-text'));
 });

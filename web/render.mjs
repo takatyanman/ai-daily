@@ -12,7 +12,7 @@ const escapeAttribute = escapeHtml;
 // Change with the audio UI so newly rendered pages bypass older browser assets.
 const AUDIO_UI_REVISION = '20261127-figure-viewer';
 const AUDIO_PLAYER_REVISION = '20261201-figure-fit';
-const INDEX_SEARCH_REVISION = '20261202-excerpt';
+const INDEX_SEARCH_REVISION = '20261203-excerpt-reuse';
 
 function absolute(path, baseUrl) {
   return new URL(path, baseUrl).href;
