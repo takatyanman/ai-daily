@@ -11,8 +11,8 @@ const escapeHtml = (value) => String(value ?? '')
 const escapeAttribute = escapeHtml;
 // Change with the audio UI so newly rendered pages bypass older browser assets.
 const AUDIO_UI_REVISION = '20261127-figure-viewer';
-const AUDIO_PLAYER_REVISION = '20261201-figure-fit';
-const INDEX_SEARCH_REVISION = '20261203-excerpt-reuse';
+const AUDIO_PLAYER_REVISION = '20261204-listening';
+const INDEX_SEARCH_REVISION = '20261204-unread';
 
 function absolute(path, baseUrl) {
   return new URL(path, baseUrl).href;
@@ -221,15 +221,15 @@ function speechPlayer(article, baseUrl) {
         </div>
         <p class="speech-status" data-speech-status role="status" aria-live="polite" aria-atomic="true">音声ファイルを確認しています。</p>
         <details class="audio-details">
-          <summary>この日の3本・再生の詳細</summary>
+          <summary>この日の記事・再生の詳細</summary>
           <div class="speech-controls audio-chapter-controls" data-audio-only hidden>
             <button type="button" data-audio-previous>前の記事</button>
             <button type="button" data-audio-restart>記事の先頭</button>
             <button type="button" data-audio-next>次の記事</button>
           </div>
-          <ol class="audio-chapters" data-audio-chapters data-audio-only hidden aria-label="この日の3本"></ol>
+          <ol class="audio-chapters" data-audio-chapters data-audio-only hidden aria-label="この日の記事"></ol>
           <p class="speech-help" data-audio-sync-status data-audio-only hidden></p>
-          <p id="speech-help" class="speech-help">開いている記事から、その日の残りの記事を続けて再生します。画面をロックしても聴けますが、端末やブラウザの設定、通信状態によって停止する場合があります。</p>
+          <p id="speech-help" class="speech-help">開いている記事から、音声のある過去の日付へ続けて再生します。画面をロックしても聴けますが、端末やブラウザの設定、通信状態によって停止する場合があります。</p>
           <p class="audio-credit" data-audio-credit data-audio-only hidden></p>
         </details>
         <p class="speech-help" data-audio-fallback-reason hidden></p>
@@ -258,7 +258,7 @@ function document({ title, description, baseUrl, content, pageClass = '' }) {
   <meta name="description" content="${escapeAttribute(description)}">
   <meta name="theme-color" content="#254b3e">
   <title>${escapeHtml(title)}</title>
-  <link rel="stylesheet" href="${escapeAttribute(stylesheetUrl)}">${indexPage ? `\n  <link rel="stylesheet" href="${escapeAttribute(absolute(`index-search.css?v=${INDEX_SEARCH_REVISION}`, baseUrl))}">` : ''}
+  <link rel="stylesheet" href="${escapeAttribute(stylesheetUrl)}">${indexPage ? `\n  <link rel="stylesheet" href="${escapeAttribute(absolute(`index-search.css?v=${INDEX_SEARCH_REVISION}`, baseUrl))}">\n  <link rel="stylesheet" href="${escapeAttribute(absolute(`index-listening.css?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}">` : ''}
   <link rel="alternate" type="application/rss+xml" title="あなたの朝の3本 RSS" href="${escapeAttribute(feedUrl)}">
 </head>
 <body class="${escapeAttribute(pageClass)}">
@@ -276,10 +276,43 @@ ${content}
     <p>AIが作成した記事です。重要な情報は参照元もご確認ください。</p>
     <div class="footer-links"><a href="${escapeAttribute(homeUrl)}">記事一覧</a><span aria-hidden="true">·</span><a href="${escapeAttribute(feedUrl)}">RSS</a></div>
   </footer>
-  ${pageClass === 'article-page' ? `<script type="module" src="${escapeAttribute(absolute(`audio-player.js?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}"></script>` : ''}${indexPage ? `<script type="module" src="${escapeAttribute(absolute(`index-search.js?v=${INDEX_SEARCH_REVISION}`, baseUrl))}"></script>` : ''}
+  ${pageClass === 'article-page' ? `<script type="module" src="${escapeAttribute(absolute(`audio-player.js?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}"></script>` : ''}${indexPage ? `<script type="module" src="${escapeAttribute(absolute(`index-search.js?v=${INDEX_SEARCH_REVISION}`, baseUrl))}"></script>\n  <script type="module" src="${escapeAttribute(absolute(`index-listening.js?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}"></script>` : ''}
 </body>
 </html>
 `;
+}
+
+function listeningPlayer(baseUrl) {
+  return `      <section class="listen-dock" data-listen-dock data-audio-manifest="${escapeAttribute(absolute('audio/index.json', baseUrl))}" hidden aria-label="音声プレーヤー">
+        <audio preload="metadata" data-listen-audio hidden></audio>
+        <div class="listen-dock-inner">
+          <button class="listen-dock-open" type="button" data-listen-open aria-haspopup="dialog">
+            <span class="listen-record" aria-hidden="true"></span>
+            <span class="listen-dock-copy"><span class="listen-dock-title" data-listen-title></span><span class="listen-dock-subtitle" data-listen-subtitle></span></span>
+          </button>
+          <button type="button" class="listen-icon-button listen-dock-toggle" data-listen-toggle aria-label="再生"><span data-player-icon="play" aria-hidden="true"></span></button>
+          <button type="button" class="listen-icon-button" data-listen-next aria-label="次の記事"><span data-player-icon="next" aria-hidden="true"></span></button>
+        </div>
+        <progress data-listen-progress value="0" max="1" aria-label="この記事の再生位置"></progress>
+        <p class="audio-visually-hidden" data-listen-announcement role="status"></p>
+      </section>
+      <dialog class="listen-dialog" data-listen-dialog aria-labelledby="listen-dialog-title">
+        <div class="listen-dialog-header"><h2 id="listen-dialog-title">再生リスト</h2><button type="button" data-listen-close autofocus>閉じる</button></div>
+        <div class="listen-dialog-active">
+          <p data-listen-detail-title></p>
+          <a data-listen-article target="_blank" rel="noopener">記事を読む<span aria-hidden="true"> ↗</span></a>
+          <label class="listen-seek-label"><span data-listen-time></span><input type="range" data-listen-seek min="0" max="1" step="0.1" value="0" aria-label="この記事の再生位置"></label>
+          <div class="listen-dialog-controls">
+            <button type="button" class="listen-icon-button" data-listen-previous aria-label="前の記事"><span data-player-icon="previous" aria-hidden="true"></span></button>
+            <button type="button" class="listen-icon-button listen-dock-toggle" data-listen-toggle aria-label="再生"><span data-player-icon="play" aria-hidden="true"></span></button>
+            <button type="button" class="listen-icon-button" data-listen-next aria-label="次の記事"><span data-player-icon="next" aria-hidden="true"></span></button>
+            <label><span class="audio-visually-hidden">再生速度</span><select data-listen-speed></select></label>
+          </div>
+          <p class="listen-playback-error" data-listen-error hidden></p>
+        </div>
+        <ol class="listen-queue-list" data-listen-queue></ol>
+        <p class="listen-voice-credit" data-listen-credit></p>
+      </dialog>`;
 }
 
 /** Render the public article index. All article content is plain text. */
@@ -287,16 +320,15 @@ export function renderIndex({ title = 'あなたの朝の3本', baseUrl, article
   const entries = Array.isArray(articles) ? articles : [];
   const latestDate = entries.length ? publishedDate(entries[0].publishedAt) : '';
   const content = `    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">THE MORNING EDITION</p>
-      <div class="intro-heading"><h1 id="page-title">JR東日本の動きを、短くつかむ。</h1>${latestDate ? `<p class="edition-date">最新号<br>${latestDate}</p>` : ''}</div>
-      <p class="intro-description">何が変わったか、なぜ重要か。公開情報から、仕事への接点も整理します。</p>
+      <div class="intro-heading"><h1 id="page-title">JR東日本を聴く・読む</h1>${latestDate ? `<p class="edition-date">最新号　${latestDate}</p>` : ''}</div>
+      <p class="intro-description">JR東日本の発表や鉄道の仕組みを、毎朝3本の記事で。</p>
     </section>
     <section class="article-list-section" aria-labelledby="articles-title">
-      <div class="section-heading"><h2 id="articles-title">届いた記事</h2><span role="status" data-index-search-count tabindex="-1">${entries.length}件</span></div>
+      <div class="section-heading"><h2 id="articles-title">記事一覧</h2><span role="status" data-index-search-count tabindex="-1">${entries.length}件</span></div>
       ${entries.length ? `<form class="index-search" data-index-search role="search" hidden>
         <label for="article-search">タイトル・本文から記事を探す</label>
         <div class="index-search-controls">
-          <input id="article-search" type="search" placeholder="ATOS 発車標 など" maxlength="120" autocomplete="off" enterkeyhint="search">
+          <input id="article-search" type="search" placeholder="タイトル・本文を検索" maxlength="120" autocomplete="off" enterkeyhint="search">
           <button type="button" data-index-search-clear>クリア</button>
         </div>
         <div class="index-search-recovery" data-index-search-unavailable hidden>
@@ -304,28 +336,44 @@ export function renderIndex({ title = 'あなたの朝の3本', baseUrl, article
           <button type="button" data-index-search-retry hidden>本文検索を再試行</button>
         </div>
       </form>
+      <div class="listen-toolbar" data-listen-toolbar hidden>
+        <div class="listen-filters" role="group" aria-label="既読状態で絞り込む">
+          <button type="button" data-index-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" data-index-filter="unread" aria-pressed="false">未読</button>
+        </div>
+        <button class="listen-start" type="button" data-listen-start disabled><span data-player-icon="play" aria-hidden="true"></span><span data-listen-start-label>最新から再生</span></button>
+      </div>
+      <div class="listen-availability"><p data-listen-availability role="status" hidden></p><button type="button" data-listen-retry hidden>音声一覧を再試行</button></div>
       <p class="index-search-empty" data-index-search-empty hidden>該当する記事がありません。</p>
       <ol class="article-list">
 ${entries.map((article, index) => {
   const figure = indexFigure(article);
   const searchText = [article.title, article.category, article.summary, article.reading?.hook].join('\n');
-  return `        <li class="article-card" data-index-search-id="${escapeAttribute(article.id)}" data-index-search-text="${escapeAttribute(searchText)}">
-          <span class="article-number" aria-hidden="true">${escapeHtml(String(index + 1).padStart(2, '0'))}</span>
+  const date = article.id.slice(0, 10);
+  const previousDate = entries[index - 1]?.id.slice(0, 10);
+  return `${date === previousDate ? '' : `        <li class="listen-date" data-index-date="${escapeAttribute(date)}" role="presentation">${publishedDate(article.publishedAt)}</li>\n`}        <li class="article-card" data-index-search-id="${escapeAttribute(article.id)}" data-index-search-text="${escapeAttribute(searchText)}" data-audio-content-hash="${articleAudioHash(article)}">
           <article class="card-content">
-            ${metadata(article)}
             <div class="card-content-main${figure || hasDiagram(article) ? ' has-visual' : ''}">
+              ${indexVisual(article, baseUrl, figure)}
               <div class="card-text">
                 <h3><a href="${escapeAttribute(articleUrl(article, baseUrl))}">${escapeHtml(article.title)}</a></h3>
+                ${metadata(article)}
                 ${article.reading?.hook || article.summary ? `<p class="article-summary">${escapeHtml(article.reading?.hook || article.summary)}</p>` : ''}
                 <p class="index-search-excerpt" data-index-search-excerpt hidden></p>
-                <a class="read-link" href="${escapeAttribute(articleUrl(article, baseUrl))}" aria-label="${escapeAttribute(`${article.title}の本文を読む`)}">約${readingMinutes(article)}分で読む<span aria-hidden="true">↗</span></a>
+                <div class="listen-card-links">
+                  <a class="read-link" href="${escapeAttribute(articleUrl(article, baseUrl))}" aria-label="${escapeAttribute(`${article.title}の本文を読む`)}">本文を読む<span aria-hidden="true">↗</span></a>
+                  <button type="button" class="listen-read-toggle" data-index-read-toggle hidden>既読にする</button>
+                </div>
               </div>
-              ${indexVisual(article, baseUrl, figure)}
+              <div class="listen-row-action" data-listen-row hidden>
+                <button type="button" class="listen-icon-button" data-listen-row-play><span data-player-icon="play" aria-hidden="true"></span></button>
+                <span class="listen-duration" data-listen-duration></span>
+              </div>
             </div>
           </article>
         </li>`;
 }).join('\n')}
-      </ol>` : '<div class="empty-state"><h3>次の朝の便りをお待ちください</h3><p>記事が届くと、ここから本文を読めます。</p></div>'}
+      </ol>\n${listeningPlayer(baseUrl)}` : '<div class="empty-state"><h3>次の朝の便りをお待ちください</h3><p>記事が届くと、ここから本文を読めます。</p></div>'}
     </section>`;
   return document({
     title,

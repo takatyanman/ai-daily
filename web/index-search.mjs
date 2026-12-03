@@ -1,15 +1,22 @@
+import {createReadingState} from './reading-state.js';
+
 const form = document.querySelector('[data-index-search]');
 
 if (form) {
   const input = form.querySelector('input');
   const history = window.history;
   const savedQuery = history.state?.articleSearchQuery;
+  let unreadOnly = history.state?.articleUnreadOnly === true;
+  const readingState = createReadingState();
   if (typeof savedQuery === 'string') input.value = savedQuery;
   const clear = form.querySelector('[data-index-search-clear]');
   const retry = form.querySelector('[data-index-search-retry]');
   const count = document.querySelector('[data-index-search-count]');
   const empty = document.querySelector('[data-index-search-empty]');
   const unavailable = document.querySelector('[data-index-search-unavailable]');
+  const toolbar = document.querySelector('[data-listen-toolbar]');
+  const filterButtons = [...toolbar.querySelectorAll('[data-index-filter]')];
+  const dates = [...document.querySelectorAll('[data-index-date]')];
   const fold = text => text.normalize('NFKC').toLowerCase();
   const normalize = text => fold(text).trim();
   const graphemes = typeof Intl.Segmenter === 'function'
@@ -19,6 +26,8 @@ if (form) {
     card,
     id: card.dataset.indexSearchId,
     text: normalize(card.dataset.indexSearchText),
+    title: card.querySelector('h3 a').textContent,
+    readToggle: card.querySelector('[data-index-read-toggle]'),
     excerpt: card.querySelector('[data-index-search-excerpt]'),
     excerptTerm: undefined,
   }));
@@ -100,29 +109,46 @@ if (form) {
 
   function filterArticles() {
     const value = input.value;
-    if (value !== (history.state?.articleSearchQuery ?? '')) {
+    if (value !== (history.state?.articleSearchQuery ?? '') || unreadOnly !== (history.state?.articleUnreadOnly ?? false)) {
       try {
-        history.replaceState({ ...history.state, articleSearchQuery: value }, '');
+        history.replaceState({ ...history.state, articleSearchQuery: value, articleUnreadOnly: unreadOnly }, '');
       } catch { /* Filtering remains usable when the browser cannot save history state. */ }
     }
     const query = normalize(value);
     const terms = query ? query.split(/\s+/) : [];
     if (query && bodyState === 'idle') void loadBodies();
     let matches = 0;
+    const visibleDates = new Set();
     for (const entry of cards) {
-      const { card, id, text } = entry;
+      const { card, id, text, readToggle, title } = entry;
       const body = bodiesById?.get(id);
       const bodyTerms = terms.filter(term => !text.includes(term));
-      card.hidden = bodyTerms.some(term => !body?.folded.includes(term));
-      if (!card.hidden) matches += 1;
+      const read = readingState.has(id);
+      card.hidden = (unreadOnly && read) || bodyTerms.some(term => !body?.folded.includes(term));
+      card.toggleAttribute('data-index-read', read);
+      const readLabel = read ? '未読に戻す' : '既読にする';
+      if (readToggle.textContent !== readLabel || !readToggle.hasAttribute('aria-label')) {
+        readToggle.textContent = readLabel;
+        readToggle.setAttribute('aria-label', `${title}を${readLabel}`);
+      }
+      if (!card.hidden) {
+        matches += 1;
+        visibleDates.add(id.slice(0, 10));
+      }
       showExcerpt(entry, body, card.hidden ? undefined : bodyTerms[0]);
     }
+    dates.forEach(node => { node.hidden = !visibleDates.has(node.dataset.indexDate); });
+    filterButtons.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.indexFilter === 'unread') === unreadOnly)));
     const loading = Boolean(query) && bodyState === 'loading';
     const label = loading ? '本文を検索中' : `${matches}件`;
     if (count.textContent !== label) count.textContent = label;
     empty.hidden = loading || matches !== 0;
+    empty.textContent = unreadOnly ? '該当する未読の記事がありません。' : '該当する記事がありません。';
     unavailable.hidden = !query || bodyState !== 'unavailable';
     clear.disabled = input.value.length === 0;
+    toolbar.dataset.filtered = String(unreadOnly || Boolean(query));
+    toolbar.dataset.searching = String(loading);
+    document.dispatchEvent(new Event('article-filter-change'));
   }
 
   input.addEventListener('compositionstart', () => { composing = true; });
@@ -152,6 +178,22 @@ if (form) {
       filterArticles();
     });
   }
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    unreadOnly = button.dataset.indexFilter === 'unread';
+    filterArticles();
+  }));
+  cards.forEach(({id, card, readToggle}) => {
+    readToggle.hidden = false;
+    readToggle.addEventListener('click', () => {
+      readingState.set(id, !readingState.has(id));
+      if (card.hidden) {
+        const next = cards.slice(cards.findIndex(entry => entry.id === id) + 1).find(entry => !entry.card.hidden);
+        (next?.readToggle || filterButtons[1]).focus();
+      }
+    });
+  });
+  readingState.watch(filterArticles);
   filterArticles();
   form.hidden = false;
+  toolbar.hidden = false;
 }

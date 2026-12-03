@@ -1,3 +1,6 @@
+import {archiveTracks, createAudioQueue} from './audio-queue.js';
+import {createReadingState} from './reading-state.js';
+
 export const AUDIO_RATES = Object.freeze([0.8, 1, 1.2, 1.5, 2, 2.5, 3]);
 const HASH = /^[a-f0-9]{64}$/;
 
@@ -44,6 +47,39 @@ export function validateAudioManifest(manifest, {manifestUrl, pageUrl, articleId
   const currentIndex = articles.findIndex(article => article.id === articleId);
   if (currentIndex < 0 || articles[currentIndex].title !== articleTitle || articles[currentIndex].articleHash !== articleHash) invalid('content-mismatch');
   return {date, voice: {...voice}, day: {...day, url: audioUrl.href, articles}, currentIndex};
+}
+
+export async function fetchAudioArchive(win, manifestUrl, articleHash) {
+  const location = manifestLocation(manifestUrl, win.location.href);
+  const request = new URL(location);
+  if (articleHash) request.searchParams.set('article', articleHash);
+  const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 12000);
+  try {
+    const response = await win.fetch(request.href, {cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', redirect: 'error', signal: abort.signal});
+    if (!response.ok) invalid('manifest-fetch');
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+
+export function validateAudioArchive(manifest, {manifestUrl, pageUrl}) {
+  return Object.keys(manifest?.days || {}).sort().reverse().flatMap(date => {
+    const first = manifest.days[date]?.articles?.[0];
+    try {
+      return [validateAudioManifest(manifest, {manifestUrl, pageUrl, articleId: `${date}-1`, articleTitle: first?.title, articleHash: first?.articleHash})];
+    } catch { return []; }
+  });
+}
+
+export function playRatePreference(win) {
+  try {
+    const value = Number(win.localStorage.getItem('ai-daily-speech-rate'));
+    if (AUDIO_RATES.includes(value)) return value;
+  } catch { /* Optional preference. */ }
+  return 1;
+}
+
+export function savePlayRate(win, value) {
+  try { win.localStorage.setItem('ai-daily-speech-rate', String(value)); } catch { /* Optional preference. */ }
 }
 
 export function formatAudioTime(value) {
@@ -411,7 +447,7 @@ function createListeningView({doc, win, player, listen, figureZoom, onFollow, on
   };
 }
 
-function prepareArticleViews(doc, win, articles) {
+function readArticleViews(doc, articles, pageUrl) {
   const root = doc.querySelector('[data-audio-article-root]');
   const activeHeader = root?.querySelector('[data-audio-article-header]');
   const activeContent = root?.querySelector('[data-audio-article-content]');
@@ -430,7 +466,7 @@ function prepareArticleViews(doc, win, articles) {
   doc.querySelectorAll('template[data-audio-article-template]').forEach(template => {
     views.push(viewFrom(template, template.content.querySelector('[data-audio-article-header]'), template.content.querySelector('[data-audio-article-content]')));
   });
-  const byId = validateAudioArticleViews(articles, views, win.location.href);
+  const byId = validateAudioArticleViews(articles, views, pageUrl);
   for (const article of articles) {
     const view = byId.get(article.id), texts = new Map();
     view.cueNodes = new Map();
@@ -440,6 +476,11 @@ function prepareArticleViews(doc, win, articles) {
     view.cues = matchingAudioCues(article, texts);
     view.figures = articleListeningFigures(view.content);
   }
+  return byId;
+}
+
+function bindArticleViews(doc, win, byId) {
+  const root = doc.querySelector('[data-audio-article-root]');
   let currentId = root.dataset.articleId;
   return {
     root, byId,
@@ -475,7 +516,7 @@ export function createAudioReader({audio, articles, duration, startIndex = 0, on
     const actualRate = Number.isFinite(audio.playbackRate) ? audio.playbackRate : null;
     return {phase, rate, actualRate, rateUnavailable: actualRate !== rate, error, position: position(), duration, index: audioChapterAt(articles, position())};
   };
-  const emit = () => { if (!disposed) onChange(state()); };
+  const emit = reason => { if (!disposed) onChange(state(), reason); };
   let syncingRate = false, rateRepairsLeft = 2;
   let reportedRate = rate, reportedActualRate = audio.playbackRate;
   const rejectedRates = new Map();
@@ -596,15 +637,19 @@ export function createAudioReader({audio, articles, duration, startIndex = 0, on
     phase = 'playing'; error = null; emit();
   });
   listen('pause', () => {
-    if (phase === 'playing' || phase === 'loading') { generation += 1; intendedPlaying = false; phase = 'paused'; emit(); }
+    if (audio.paused && !audio.ended && metadataValid && (phase === 'playing' || phase === 'loading')) { generation += 1; intendedPlaying = false; phase = 'paused'; emit(); }
   });
   listen('waiting', () => { if (intendedPlaying) { phase = 'loading'; emit(); } });
   listen('timeupdate', () => {
     if (nativeRateMatches()) { rateRepairsLeft = 2; rejectedRates.delete('playbackRate'); }
-    emit();
+    emit('progress');
   });
   listen('seeked', () => { syncRate(); emit(); });
-  listen('ended', () => { generation += 1; intendedPlaying = false; phase = 'finished'; error = null; emit(); });
+  listen('ended', () => {
+    const completed = intendedPlaying;
+    generation += 1; intendedPlaying = false; phase = 'finished'; error = null;
+    emit(completed ? 'end' : undefined);
+  });
   listen('error', () => fail('audio-error'));
   return {
     state, play, pause, seekTo, select, syncRate,
@@ -625,10 +670,11 @@ export function createAudioReader({audio, articles, duration, startIndex = 0, on
   };
 }
 
-function audioErrorMessage(code) {
+export function audioErrorMessage(code) {
   if (code === 'play-blocked') return 'ブラウザが再生を保留しました。「再開」を押すと、この位置から聴けます。';
   if (code === 'duration-mismatch') return '音声ファイルの長さが記事情報と一致しません。再試行するか、端末の読み上げに切り替えてください。';
   if (code === 'audio-timeout') return '音声の読み込みに時間がかかっています。通信状態を確認して再試行してください。';
+  if (code === 'edition-fetch') return '記事の本文を確認できませんでした。「もう一度試す」で読み込み直します。';
   return '音声ファイルを再生できませんでした。通信状態を確認して再試行するか、端末の読み上げに切り替えてください。';
 }
 
@@ -637,6 +683,8 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
   const player = doc?.querySelector('[data-speech-player]');
   if (!player || player.dataset.audioReady) return null;
   player.dataset.audioReady = 'true'; player.hidden = false;
+  const readingState = createReadingState(win);
+  readingState.set(player.dataset.articleId);
   const figureZoom = createFigureZoom(doc, togglePlayback);
   doc.querySelector('[data-audio-article-root]')?.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -693,43 +741,54 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
       status.textContent = '音声と代替読み上げを読み込めませんでした。通信状態を確認し、ページを開き直してください。';
     }
   }
-  let edition, articleViews;
+  let edition, editions, articleViews;
+  const manifestUrl = player.dataset.audioManifest;
   try {
-    const location = manifestLocation(player.dataset.audioManifest, win.location.href);
-    const request = new URL(location);
-    request.searchParams.set('article', player.dataset.audioContentHash || '');
-    const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 12000);
-    let manifest;
-    try {
-      const response = await win.fetch(request.href, {cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', signal: abort.signal});
-      if (!response.ok) throw new Error('manifest-fetch');
-      manifest = await response.json();
-    }
-    finally { clearTimeout(timer); }
+    const manifest = await fetchAudioArchive(win, manifestUrl, player.dataset.audioContentHash);
     edition = validateAudioManifest(manifest, {
-      manifestUrl: location.href, pageUrl: win.location.href,
+      manifestUrl, pageUrl: win.location.href,
       articleId: player.dataset.articleId,
       articleTitle: doc.querySelector('h1[data-speech-chunk]')?.textContent,
       articleHash: player.dataset.audioContentHash,
     });
-    articleViews = prepareArticleViews(doc, win, edition.day.articles);
+    editions = validateAudioArchive(manifest, {manifestUrl, pageUrl: win.location.href});
+    articleViews = bindArticleViews(doc, win, readArticleViews(doc, edition.day.articles, win.location.href));
     if (!audio.canPlayType('audio/mpeg')) throw new Error('audio-unsupported');
   } catch (failure) {
     const reason = ['content-mismatch', 'article-views'].includes(failure.code) ? '同じ日の本文と音声の版を一致させられないため、表示中の記事を端末の読み上げで聴けます。' : failure.code === 'missing-day' ? 'この日の音声ファイルがないため、端末の読み上げを使います。' : '音声ファイルの情報を取得・確認できないため、端末の読み上げを使います。';
     await fallback(reason);
     return null;
   }
-  const {day, voice, date, currentIndex} = edition;
+  const {voice} = edition;
+  const tracks = archiveTracks(editions);
+  const startIndex = tracks.findIndex(track => track.article.id === player.dataset.articleId);
+  const viewRequests = new Map();
+
+  async function loadEditionViews(nextEdition) {
+    const url = new URL(`${nextEdition.date}-1.html`, win.location.href);
+    const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 12000);
+    try {
+      const response = await win.fetch(url.href, {cache: 'no-cache', credentials: 'same-origin', mode: 'same-origin', redirect: 'error', signal: abort.signal});
+      if (!response.ok) invalid('article-views');
+      const snapshot = new win.DOMParser().parseFromString(await response.text(), 'text/html');
+      for (const [id, view] of readArticleViews(snapshot, nextEdition.day.articles, url.href)) articleViews.byId.set(id, view);
+    } finally { clearTimeout(timer); }
+  }
+
+  function prepareEdition(nextEdition) {
+    if (articleViews.byId.has(`${nextEdition.date}-1`)) return;
+    if (!viewRequests.has(nextEdition.date)) {
+      const request = loadEditionViews(nextEdition).finally(() => viewRequests.delete(nextEdition.date));
+      viewRequests.set(nextEdition.date, request);
+    }
+    return viewRequests.get(nextEdition.date);
+  }
+
   player.querySelectorAll('[data-audio-only]').forEach(node => { node.hidden = false; });
   progress.hidden = true;
-  if (seek) seek.max = String(day.duration);
-  const chapterButtons = day.articles.map((article, index) => {
-    const item = doc.createElement('li'), button = doc.createElement('button');
-    button.type = 'button'; button.textContent = `${index + 1}. ${article.title}`;
-    button.setAttribute('aria-label', `${index + 1}本目を聴く：${article.title}`);
-    listen(button, 'click', () => reader?.select(index, {startPlayback: true}));
-    item.append(button); chapters?.append(item);
-    return button;
+  listen(chapters, 'click', event => {
+    const button = event.target.closest('button[data-queue-index]');
+    if (button) void reader.select(Number(button.dataset.queueIndex), {startPlayback: true});
   });
   if (credit) {
     credit.append(doc.createTextNode(`音声：${voice.name} / ${voice.credit}。音声モデルの出力をMP3に変換した合成音声です。 `));
@@ -765,10 +824,12 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
     try { win.scrollBy({top: offset, behavior: reduced ? 'instant' : 'smooth'}); } catch { node.scrollIntoView?.({block: 'center'}); }
   }
   function syncReading(state, forceScroll = false) {
-    const article = day.articles[state.index];
+    const {article} = state.track;
+    const view = articleViews.byId.get(article.id);
+    if (!view) return;
     if (articleViews.current() !== article.id) clearReading();
     articleViews.show(article.id);
-    const view = articleViews.byId.get(article.id), cue = audioCueAt(view.cues, state.position);
+    const cue = audioCueAt(view.cues, state.position);
     const changed = lastReadingId !== article.id || lastCueKey !== cue?.key || (state.phase === 'playing' && lastReadingPhase !== 'playing');
     const showHighlight = cue && (forceScroll || !['idle', 'finished', 'error'].includes(state.phase));
     const node = showHighlight ? articleViews.root.querySelector(`[data-audio-cue="${cue.key}"]`) : null;
@@ -784,11 +845,11 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
     if (!listeningView.active && node && (forceScroll || (followEnabled && changed && state.phase === 'playing'))) scrollToReading(node);
     lastReadingId = article.id; lastCueKey = cue?.key; lastReadingPhase = state.phase;
   }
-  let lastIndex = -1, lastStatus = '';
+  let lastIndex = -1, lastDate, lastStatus = '';
   let seekPreview = null;
   const session = win.navigator?.mediaSession;
   function drawTime(position) {
-    if (time) time.textContent = `${formatAudioTime(position)} / ${formatAudioTime(day.duration)}`;
+    if (time) time.textContent = `${formatAudioTime(position)} / ${formatAudioTime(reader.state().track.edition.day.duration)}`;
   }
   function drawPlaybackPosition(position) {
     if (seekPreview) return;
@@ -801,32 +862,47 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
     drawPlaybackPosition(reader.state().position);
   }
   function update(state) {
-    const article = day.articles[state.index];
+    const {article, chapter, edition: activeEdition} = state.track;
+    const {date, day} = activeEdition;
     player.toggleAttribute('data-audio-active', ['loading', 'playing', 'paused'].includes(state.phase));
     figureZoom.setPlaybackPhase(state.phase);
     syncReading(state);
     toggle.disabled = false;
     toggle.textContent = state.phase === 'playing' || state.phase === 'loading' ? '一時停止' : state.phase === 'paused' ? '再開' : state.phase === 'finished' ? 'もう一度聴く' : state.phase === 'error' ? 'もう一度試す' : '再生';
     stop.disabled = state.phase === 'idle'; speed.value = String(state.rate);
-    if (previous) previous.disabled = state.index === 0;
-    if (next) next.disabled = state.index === day.articles.length - 1;
+    if (previous) previous.disabled = state.queueIndex === 0;
+    if (next) next.disabled = state.queueIndex === state.queueLength - 1;
+    if (date !== lastDate) {
+      seekPreview = null;
+      if (seek) seek.max = String(day.duration);
+      const first = state.queueIndex - chapter;
+      const buttons = day.articles.map((entry, position) => {
+        const item = doc.createElement('li'), button = doc.createElement('button');
+        button.type = 'button'; button.textContent = `${position + 1}. ${entry.title}`;
+        button.dataset.queueIndex = String(first + position);
+        item.append(button);
+        return item;
+      });
+      chapters?.replaceChildren(...buttons);
+      lastDate = date;
+    }
     drawPlaybackPosition(state.position);
     if (fallbackButton) fallbackButton.hidden = state.phase !== 'error';
-    let message = '「再生」を押すと、この記事からその日の残りの記事を続けて聴けます。';
+    let message = '「再生」を押すと、この記事から過去の日付へ続けて聴けます。';
     if (state.phase === 'loading') message = '音声を読み込んでいます。';
-    if (state.phase === 'playing') message = `${state.index + 1}本目を再生中。`;
+    if (state.phase === 'playing') message = `${date}の${chapter + 1}本目を再生中。`;
     if (state.phase === 'paused') message = state.error ? audioErrorMessage(state.error) : '一時停止中。「再開」で同じ位置から聴けます。';
-    if (state.phase === 'finished') message = 'この日の最後の記事まで再生しました。';
+    if (state.phase === 'finished') message = '音声のある最後の記事まで再生しました。';
     if (state.phase === 'error') message = audioErrorMessage(state.error);
     if (state.rateUnavailable) message += state.actualRate === null ? ' 再生速度を確認できません。速度を選び直してください。' : ` 設定は${state.rate}倍速ですが、実際の再生速度は${state.actualRate}倍速です。速度を選び直してください。`;
     if (message !== lastStatus) { status.textContent = message; lastStatus = message; }
-    if (state.index !== lastIndex) {
-      if (current) current.textContent = `${state.index + 1} / 3　${article.title}`;
-      chapterButtons.forEach((button, index) => { if (index === state.index) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current'); });
+    if (state.queueIndex !== lastIndex) {
+      if (current) current.textContent = `${state.queueIndex + 1} / ${state.queueLength}　${article.title}`;
+      chapters?.querySelectorAll('button').forEach((button, index) => { if (index === chapter) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current'); });
       if (session && typeof win.MediaMetadata === 'function') {
         try { session.metadata = new win.MediaMetadata({title: article.title, artist: 'あなたの朝の3本', album: `${date}の3本`}); } catch { /* Optional OS controls. */ }
       }
-      lastIndex = state.index;
+      lastIndex = state.queueIndex;
     }
     if (session) {
       try {
@@ -835,7 +911,15 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
       } catch { /* Media Session support varies by browser. */ }
     }
   }
-  reader = createAudioReader({audio, articles: day.articles, duration: day.duration, startIndex: currentIndex, onChange: update});
+  reader = createAudioQueue({audio, tracks, createReader: createAudioReader, startIndex, prepare: prepareEdition, onChange: update, onComplete: id => readingState.set(id)});
+  function seekTo(value) {
+    if (!Number.isFinite(value)) return;
+    const state = reader.state(), {chapter, edition: activeEdition} = state.track;
+    const {day} = activeEdition;
+    const position = Math.max(0, Math.min(day.duration - 0.02, value));
+    const index = audioChapterAt(day.articles, position);
+    void reader.select(state.queueIndex - chapter + index, {position});
+  }
   listen(toggle, 'click', togglePlayback);
   listen(stop, 'click', () => reader.stop());
   listen(previous, 'click', () => reader.previous());
@@ -848,7 +932,7 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
     });
     listen(seek, 'change', () => {
       seekPreview = null;
-      reader.seekTo(seek.valueAsNumber);
+      seekTo(seek.valueAsNumber);
     });
     listen(seek, 'blur', cancelSeekPreview);
     listen(win, 'pointercancel', event => {
@@ -879,26 +963,25 @@ export async function initAudioPlayer(doc = globalThis.document, win = globalThi
   });
   listen(win, 'pageshow', () => reader.syncRate());
   listen(speed, 'change', () => {
-    reader.setRate(speed.value);
-    try { win.localStorage.setItem('ai-daily-speech-rate', String(reader.state().rate)); } catch { /* Optional preference. */ }
+    const rate = Number(speed.value);
+    if (AUDIO_RATES.includes(rate)) { reader.setRate(rate); savePlayRate(win, rate); }
   });
   listen(fallbackButton, 'click', () => void fallback('音声ファイルから、この記事の端末読み上げに切り替えました。'));
   if (session) {
     const actions = {
       play: () => void reader.play(), pause: () => reader.pause(), stop: () => reader.stop(),
       nexttrack: () => reader.next(), previoustrack: () => reader.previous(),
-      seekbackward: details => reader.seekTo(reader.state().position - (details.seekOffset || 10)),
-      seekforward: details => reader.seekTo(reader.state().position + (details.seekOffset || 10)),
-      seekto: details => reader.seekTo(details.seekTime),
+      seekbackward: details => seekTo(reader.state().position - (details.seekOffset || 10)),
+      seekforward: details => seekTo(reader.state().position + (details.seekOffset || 10)),
+      seekto: details => seekTo(details.seekTime),
     };
     for (const [action, handler] of Object.entries(actions)) {
       try { session.setActionHandler(action, handler); cleanups.push(() => { try { session.setActionHandler(action, null); } catch { /* Optional action. */ } }); } catch { /* Optional action. */ }
     }
     cleanups.push(() => { try { session.playbackState = 'none'; session.metadata = null; session.setPositionState?.(); } catch { /* Optional OS controls. */ } });
   }
-  try { const stored = Number(win.localStorage.getItem('ai-daily-speech-rate')); if (AUDIO_RATES.includes(stored)) reader.setRate(stored); } catch { /* Optional preference. */ }
-  update(reader.state());
-  audio.src = day.url; audio.load();
+  reader.setRate(playRatePreference(win));
+  void reader.select(startIndex, {startPlayback: false});
   return reader;
 }
 

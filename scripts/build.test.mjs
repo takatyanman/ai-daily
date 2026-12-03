@@ -163,14 +163,17 @@ test('related article titles cannot inject HTML, attributes or CDATA',()=>{
  }
 });
 
-test('absent related metadata preserves article markup apart from asset revisions, RSS and audio hashes',()=>{
+test('absent related metadata preserves article content, RSS and audio hashes',()=>{
  const edition=syntheticDay('2026-10-21');
  const fixtureContext={title:'検証用の朝の3本',baseUrl:context.baseUrl,articles:edition.articles};
  const hash=value=>createHash('sha256').update(value).digest('hex');
- // Compare with the renderer before related-article support after normalizing cache-busting queries.
+ // Keep the article snapshot while allowing changes to the playback controls.
  const articleHtml=renderArticle({...fixtureContext,article:edition.articles[0]})
   .replace(/((?:style\.css|audio-player\.js)\?v=)[a-z0-9-]+(?=")/g,(_,asset)=>`${asset}20261107-figure-listening`)
-  .replace(/(speech\.js)\?v=[a-z0-9-]+(?=")/g,'$1');
+  .replace(/(speech\.js)\?v=[a-z0-9-]+(?=")/g,'$1')
+  .replace('この日の記事・再生の詳細','この日の3本・再生の詳細')
+  .replace('aria-label="この日の記事"','aria-label="この日の3本"')
+  .replace('音声のある過去の日付へ続けて再生します。','その日の残りの記事を続けて再生します。');
  assert.equal(hash(articleHtml),'e2fd35c2fb5ce13bf74c0caa1943080e0cd21f3dea4a60c19530d96cf4ba4c45');
  assert.equal(hash(renderFeed(fixtureContext)),'8d56fa75d1bf80ae8c88dea09a670e8be3e91b1dbf1ea8ea355e8a312b4e640e');
  assert.equal(articleAudioHash(edition.articles[0]),'33cb96e0039e5056b26733881063fd804a266eb00308cba57968147b3f4dcee0');
@@ -184,7 +187,7 @@ test('a build validates related targets before replacing output and publishes va
   await mkdir(join(temporary,'dist'));const sentinel=join(temporary,'dist','prior-output.txt');
   await writeFile(sentinel,'previous verified output');
   await writeFile(join(temporary,'site.json'),JSON.stringify({title:'関連記事の検証',baseUrl:context.baseUrl}));
-  for(const name of ['style.css','speech.mjs','audio-player.mjs','index-search.mjs','index-search.css'])await writeFile(join(temporary,'web',name),'');
+  for(const name of ['style.css','speech.mjs','audio-player.mjs','audio-queue.js','reading-state.js','index-search.mjs','index-search.css','index-listening.mjs','index-listening.css'])await writeFile(join(temporary,'web',name),'');
   const newerPath=join(temporary,'content',`${newer.date}.json`);
   await writeFile(newerPath,JSON.stringify(newer));
   await assert.rejects(buildSite({projectRoot:temporary}),/Related article target not found/);
@@ -223,8 +226,11 @@ test('index search starts hidden and uses escaped public metadata without adding
  assert.ok(index.includes('data-index-search-unavailable hidden'));
  assert.ok(index.includes('<button type="button" data-index-search-retry hidden>本文検索を再試行</button>'));
  assert.ok(index.includes('<p class="index-search-excerpt" data-index-search-excerpt hidden></p>'));
- assert.ok(index.includes(`src="${context.baseUrl}index-search.js?v=20261203-excerpt-reuse"`));
- assert.ok(index.includes(`href="${context.baseUrl}index-search.css?v=20261203-excerpt-reuse"`));
+ assert.ok(index.includes(`src="${context.baseUrl}index-search.js?v=20261204-unread"`));
+ assert.ok(index.includes(`href="${context.baseUrl}index-search.css?v=20261204-unread"`));
+ assert.ok(index.includes('data-index-filter="unread"'));
+ assert.ok(index.includes('data-listen-start-label>最新から再生'));
+ assert.ok(index.includes(`data-audio-content-hash="${articleAudioHash(article)}"`));
  assert.ok(!index.includes(article.body.split('\n\n')[0]));
  assert.ok(!body.includes('index-search.js')&&!body.includes('data-index-search-text'));
 });
@@ -368,6 +374,7 @@ test('a build copies only referenced raster assets and rejects disguised or link
   await writeFile(join(temporary,'web','audio-player.mjs'),'export const audioFixture = true;');
   await writeFile(join(temporary,'web','index-search.mjs'),'export const indexFixture = true;');
   await writeFile(join(temporary,'web','index-search.css'),'.index-search{margin:1em}');
+  for(const name of ['audio-queue.js','reading-state.js','index-listening.mjs','index-listening.css'])await writeFile(join(temporary,'web',name),name);
   const source=join(temporary,'web','figures',name);
   await writeFile(source,image);await writeFile(join(temporary,'web','figures','unreferenced.png'),image);
   await buildSite({projectRoot:temporary});
@@ -376,6 +383,7 @@ test('a build copies only referenced raster assets and rejects disguised or link
   assert.equal(await readFile(join(temporary,'dist','audio-player.js'),'utf8'),'export const audioFixture = true;');
   assert.equal(await readFile(join(temporary,'dist','index-search.js'),'utf8'),'export const indexFixture = true;');
   assert.equal(await readFile(join(temporary,'dist','index-search.css'),'utf8'),'.index-search{margin:1em}');
+  for(const name of ['audio-queue.js','reading-state.js','index-listening.mjs','index-listening.css'])assert.equal(await readFile(join(temporary,'dist',name.replace(/\.mjs$/,'.js')),'utf8'),name);
   const searchBodies=JSON.parse(await readFile(join(temporary,'dist','article-search.json'),'utf8'));
   assert.deepEqual(searchBodies,Object.fromEntries(copy.articles.map(({id,body})=>[id,body])));
   await assert.rejects(readFile(join(temporary,'dist','figures','unreferenced.png')));

@@ -1,6 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {AUDIO_RATES,validateAudioManifest,createAudioReader,audioChapterAt,formatAudioTime,validateAudioArticleViews,matchingAudioCues,audioCueAt,audioFigureIndex,audioListeningState} from '../web/audio-player.mjs';
+import {AUDIO_RATES,validateAudioManifest,validateAudioArchive,createAudioReader,audioChapterAt,formatAudioTime,validateAudioArticleViews,matchingAudioCues,audioCueAt,audioFigureIndex,audioListeningState} from '../web/audio-player.mjs';
+import {archiveTracks,createAudioQueue} from '../web/audio-queue.js';
+import {createReadingState} from '../web/reading-state.js';
 
 const date='2026-11-03',hash='a'.repeat(64);
 const chapters=[0,1,2].map(i=>({id:`${date}-${i+1}`,title:`記事${i+1}`,start:i*10,end:(i+1)*10,articleHash:'b'.repeat(64)}));
@@ -183,4 +185,99 @@ test('incorrect metadata duration is rejected and a finished recording restarts 
  const bad=fixture();bad.audio.duration=28;await bad.reader.play();assert.equal(bad.reader.state().error,'duration-mismatch');bad.reader.dispose();
  const {reader,audio}=fixture(1);await reader.play();audio.tick(30);audio.paused=true;audio.dispatchEvent(new Event('ended'));assert.equal(reader.state().phase,'finished');await reader.play();assert.equal(audio.currentTime,10);reader.dispose();
  assert.equal(audioChapterAt(chapters,29),2);assert.equal(formatAudioTime(65),'1:05');
+});
+
+function archiveFixture({indices, ...options} = {}) {
+ const archive = manifest(), older = '2026-11-02';
+ archive.days[older] = {...archive.days[date], url:`${older}-${hash.slice(0,12)}.mp3`,
+  articles:chapters.map((entry, index) => ({...entry, id:`${older}-${index+1}`, title:`前日の記事${index+1}`}))};
+ const editions = validateAudioArchive(archive, context);
+ const tracks = archiveTracks(editions);
+ const audio = new FakeAudio(), completed = [];
+ const queue = createAudioQueue({audio, tracks:indices ? indices.map(index=>tracks[index]) : tracks,
+  createReader:createAudioReader, onChange:()=>{}, onComplete:id=>completed.push(id), ...options});
+ return {queue,audio,tracks,completed};
+}
+
+test('the archive continues from the third to the fourth track on the same audio element at the chosen speed',async()=>{
+ const {queue,audio,tracks,completed} = archiveFixture();
+ queue.setRate(2.5);
+ await queue.play();
+ const firstRecording = audio.src;
+ audio.tick(10.1); audio.tick(20.1);
+ assert.equal(queue.state().track.article.id, tracks[2].article.id);
+ assert.equal(audio.src,firstRecording);
+ assert.equal(audio.playCalls,1);
+ audio.tick(30); audio.paused = true; audio.ended = true;
+ audio.dispatchEvent(new Event('pause'));
+ audio.dispatchEvent(new Event('ended'));
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(queue.state().track.article.id,tracks[3].article.id);
+ assert.equal(queue.state().phase,'playing');
+ assert.equal(audio.playCalls,2);
+ assert.equal(audio.src,tracks[3].edition.day.url);
+ assert.equal(audio.playbackRate,2.5);
+ assert.deepEqual(completed,tracks.slice(0,3).map(track=>track.article.id));
+ queue.dispose();
+});
+
+test('a filtered queue skips excluded chapters and only marks normally completed tracks read',async()=>{
+ const {queue,audio,tracks,completed} = archiveFixture({indices:[0,2,4]});
+ await queue.play();
+ audio.tick(10.1);
+ assert.equal(queue.state().track.article.id,tracks[2].article.id);
+ assert.equal(audio.currentTime,20);
+ await queue.next();
+ assert.equal(audio.currentTime,10);
+ audio.tick(20.1);
+ assert.equal(queue.state().phase,'finished');
+ assert.equal(audio.paused,true);
+ assert.deepEqual(completed,[tracks[0].article.id,tracks[4].article.id]);
+ await queue.play();
+ assert.equal(queue.state().track.article.id,tracks[0].article.id);
+ assert.equal(audio.currentTime,0);
+ queue.dispose();
+});
+
+test('a failed or interrupted next-edition load keeps the correct track selected',async()=>{
+ let release, failure = true;
+ const {queue,audio,tracks} = archiveFixture({startIndex:2,prepare:edition=>{
+  if(edition.date===date) return;
+  if(failure) return Promise.reject(new Error('article unavailable'));
+  return new Promise(resolve=>{release=resolve;});
+ }});
+ await queue.play();
+ await queue.next();
+ assert.equal(queue.state().error,'edition-fetch');
+ assert.equal(queue.state().track.article.id,tracks[3].article.id);
+ failure = false;
+ const retry = queue.play();
+ queue.pause();
+ release(); await retry;
+ assert.equal(queue.state().phase,'paused');
+ assert.equal(audio.playCalls,1,'a request paused during preparation must not play');
+ await queue.play();
+ assert.equal(queue.state().phase,'playing');
+ assert.equal(audio.playCalls,2);
+ queue.dispose();
+});
+
+test('reading status is shared within the browser and can return an article to unread',()=>{
+ const win = new EventTarget(), storage = new Map();
+ win.localStorage = {getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};
+ const openedPage = createReadingState(win), list = createReadingState(win);
+ let changes = 0;
+ list.watch(()=>changes++);
+ const [first,second] = chapters.map(article=>article.id);
+ assert.equal(list.has(first),false);
+ openedPage.set(first); openedPage.set(second);
+ list.set(first,false);
+ assert.equal(openedPage.has(first),false);
+ assert.equal(list.has(second),true);
+ assert.equal(changes,3);
+ list.set('untrusted-id');
+ assert.equal(storage.size,1);
+ const storageDenied = new EventTarget();
+ createReadingState(storageDenied).set(first);
+ assert.equal(createReadingState(storageDenied).has(first),true,'playback and filtering can share temporary status when storage is blocked');
 });
