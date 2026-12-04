@@ -34,6 +34,8 @@ function initListening(dock) {
   const credit = find('[data-listen-credit]');
   const reading = createReadingState();
   const session = navigator.mediaSession;
+  const articleLinks = all('.article-card :is(h3 a, .read-link, .card-visual)');
+  const readLinks = all('.article-card .read-link').map(link => ({link, label: link.firstChild, name: link.getAttribute('aria-label')}));
   const localUrl = id => new URL(`./articles/${id}.html`, new URL('../', dock.dataset.audioManifest)).href;
   const rows = new Map(all('[data-index-search-id]').map(card => {
     const id = card.dataset.indexSearchId;
@@ -47,6 +49,7 @@ function initListening(dock) {
 
   let available = new Map(), archiveState = 'loading';
   let queue, tracks = [], activeRow, nextRow, last = -1, scrubbing = false;
+  let openArticleInNewTab = false;
   let rate = playRatePreference(window);
   for (const value of AUDIO_RATES) speed.add(new Option(`${value}倍`, value));
   speed.value = String(rate);
@@ -122,11 +125,33 @@ function initListening(dock) {
     progress.value = elapsed / duration;
   }
 
+  function updateArticleLinks(keepPlayback) {
+    if (keepPlayback === openArticleInNewTab) return;
+    openArticleInNewTab = keepPlayback;
+    for (const link of articleLinks) {
+      if (keepPlayback) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-describedby', 'listen-article-link-note');
+      } else {
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
+        link.removeAttribute('aria-describedby');
+      }
+    }
+    const label = keepPlayback ? '本文を別タブで読む' : '本文を読む';
+    for (const entry of readLinks) {
+      entry.label.textContent = label;
+      entry.link.setAttribute('aria-label', entry.name.replace(/本文を読む$/, label));
+    }
+  }
+
   function update(state) {
     const {article, edition} = state.track;
     const duration = article.end - article.start;
     const elapsed = Math.max(0, Math.min(duration, state.position - article.start));
     const playing = state.phase === 'playing' || state.phase === 'loading';
+    updateArticleLinks(playing || state.phase === 'paused');
     const hasNext = state.queueIndex < tracks.length - 1;
     const label = playing ? '一時停止' : state.phase === 'error' ? 'もう一度試す' : state.phase === 'paused' ? '再開' : state.phase === 'finished' ? 'もう一度聴く' : '再生';
     if (state.queueIndex !== last) {

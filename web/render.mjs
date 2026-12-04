@@ -13,6 +13,7 @@ const escapeAttribute = escapeHtml;
 const AUDIO_UI_REVISION = '20261127-figure-viewer';
 const AUDIO_PLAYER_REVISION = '20261204-listening';
 const INDEX_SEARCH_REVISION = '20261204-unread';
+const INDEX_LISTENING_REVISION = '20261204-reading-tabs';
 
 function absolute(path, baseUrl) {
   return new URL(path, baseUrl).href;
@@ -276,7 +277,7 @@ ${content}
     <p>AIが作成した記事です。重要な情報は参照元もご確認ください。</p>
     <div class="footer-links"><a href="${escapeAttribute(homeUrl)}">記事一覧</a><span aria-hidden="true">·</span><a href="${escapeAttribute(feedUrl)}">RSS</a></div>
   </footer>
-  ${pageClass === 'article-page' ? `<script type="module" src="${escapeAttribute(absolute(`audio-player.js?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}"></script>` : ''}${indexPage ? `<script type="module" src="${escapeAttribute(absolute(`index-search.js?v=${INDEX_SEARCH_REVISION}`, baseUrl))}"></script>\n  <script type="module" src="${escapeAttribute(absolute(`index-listening.js?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}"></script>` : ''}
+  ${pageClass === 'article-page' ? `<script type="module" src="${escapeAttribute(absolute(`audio-player.js?v=${AUDIO_PLAYER_REVISION}`, baseUrl))}"></script>` : ''}${indexPage ? `<script type="module" src="${escapeAttribute(absolute(`index-search.js?v=${INDEX_SEARCH_REVISION}`, baseUrl))}"></script>\n  <script type="module" src="${escapeAttribute(absolute(`index-listening.js?v=${INDEX_LISTENING_REVISION}`, baseUrl))}"></script>` : ''}
 </body>
 </html>
 `;
@@ -295,6 +296,7 @@ function listeningPlayer(baseUrl) {
         </div>
         <progress data-listen-progress value="0" max="1" aria-label="この記事の再生位置"></progress>
         <p class="audio-visually-hidden" data-listen-announcement role="status"></p>
+        <p class="audio-visually-hidden" id="listen-article-link-note">再生位置を保つため、別のタブで開きます。</p>
       </section>
       <dialog class="listen-dialog" data-listen-dialog aria-labelledby="listen-dialog-title">
         <div class="listen-dialog-header"><h2 id="listen-dialog-title">再生リスト</h2><button type="button" data-listen-close autofocus>閉じる</button></div>
