@@ -180,7 +180,8 @@ function initListening(dock) {
     drawPosition(elapsed, duration);
     previous.disabled = state.queueIndex === 0;
     next.forEach(button => { button.disabled = !hasNext; });
-    toggles.forEach(button => setToggle(button, playing, label));
+    const playerLabel = state.phase === 'finished' ? '連続再生を始めた記事から聴き直す' : label;
+    toggles.forEach(button => setToggle(button, playing, playerLabel));
     setToggle(activeRow.play, playing, `${article.title}を${label}`);
     const phaseLabel = {idle: '再生できます', loading: '読み込み中', playing: '再生中', paused: '一時停止中', error: '再生できませんでした', finished: '再生完了'}[state.phase];
     const detail = `${state.queueIndex + 1} / ${tracks.length} · ${phaseLabel}`;
@@ -254,8 +255,10 @@ function initListening(dock) {
   });
   for (const {id, play} of rows.values()) {
     play.addEventListener('click', () => {
-      if (queue?.state().track.article.id === id) togglePlayback();
-      else startQueue(id);
+      const state = queue?.state();
+      if (state?.track.article.id !== id) startQueue(id);
+      else if (state.phase === 'finished') void queue.select(state.queueIndex, {startPlayback: true});
+      else togglePlayback();
     });
   }
   toggles.forEach(button => button.addEventListener('click', togglePlayback));
