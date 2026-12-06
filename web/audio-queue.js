@@ -4,6 +4,7 @@ export function archiveTracks(editions) {
 
 /** Keep the media element and the reader's controls across archived recordings. */
 export function createAudioQueue({audio, tracks, createReader, startIndex = 0, prepare, onChange, onComplete}) {
+  const startingTrack = tracks[startIndex];
   let index = startIndex, reader, loadedEdition, token = 0;
   let phase = 'idle', error = null, rate = 1, resumeAfterLoad = false, disposed = false;
   let targetPosition = tracks[index].article.start;
@@ -89,7 +90,7 @@ export function createAudioQueue({audio, tracks, createReader, startIndex = 0, p
       if (disposed) return;
       if (phase === 'loading' || (!reader && phase === 'paused')) {
         resumeAfterLoad = true; phase = 'loading'; emit();
-      } else if (phase === 'finished') return select(startIndex, {startPlayback: true});
+      } else if (phase === 'finished') return select(tracks.indexOf(startingTrack), {startPlayback: true});
       else if (reader) { phase = null; return reader.play(); }
       else return select(index, {startPlayback: true, position: targetPosition});
     },
@@ -105,7 +106,7 @@ export function createAudioQueue({audio, tracks, createReader, startIndex = 0, p
       if (disposed) return;
       token += 1;
       reader?.dispose(); reader = null;
-      index = startIndex; phase = 'idle'; error = null;
+      index = tracks.indexOf(startingTrack); phase = 'idle'; error = null;
       targetPosition = tracks[index].article.start;
       emit();
     },

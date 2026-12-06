@@ -1,5 +1,5 @@
 import {AUDIO_RATES, audioErrorMessage, createAudioReader, fetchAudioArchive, formatAudioTime, playRatePreference, savePlayRate, validateAudioArchive} from './audio-player.js?v=20261204-listening';
-import {archiveTracks, createAudioQueue} from './audio-queue.js';
+import {archiveTracks, createAudioQueue} from './audio-queue.js?v=20261206-unread-queue';
 import {createReadingState} from './reading-state.js';
 
 const dock = document.querySelector('[data-listen-dock]');
@@ -10,6 +10,7 @@ function initListening(dock) {
   const all = selector => [...document.querySelectorAll(selector)];
   const audio = find('[data-listen-audio]');
   const toolbar = find('[data-listen-toolbar]');
+  const unreadFilter = find('[data-index-filter="unread"]');
   const start = find('[data-listen-start]');
   const startLabel = find('[data-listen-start-label]');
   const availability = find('[data-listen-availability]');
@@ -49,6 +50,8 @@ function initListening(dock) {
 
   let available = new Map(), archiveState = 'loading';
   let queue, tracks = [], activeRow, nextRow, last = -1, scrubbing = false;
+  let unreadSelection;
+  const playedTracks = new Set();
   let openArticleInNewTab = false;
   let rate = playRatePreference(window);
   for (const value of AUDIO_RATES) speed.add(new Option(`${value}倍`, value));
@@ -105,18 +108,40 @@ function initListening(dock) {
     button.title = label;
   }
 
-  function drawQueue() {
+  function drawQueue(currentIndex = -1) {
     queueList.replaceChildren(...tracks.map(({article}, index) => {
       const item = document.createElement('li'), button = document.createElement('button');
       const name = document.createElement('span'), meta = document.createElement('span');
       button.type = 'button';
       button.dataset.listenIndex = String(index);
+      if (index === currentIndex) button.setAttribute('aria-current', 'true');
       name.textContent = article.title;
       meta.textContent = `${article.id.slice(5, 10).replace('-', '/')} · ${formatAudioTime(article.end - article.start)}`;
       button.append(name, meta);
       item.append(button);
       return item;
     }));
+  }
+
+  function refreshUnreadQueue(state) {
+    if (!unreadSelection || state.phase === 'finished') return false;
+    // Only revise the tail, so an active or paused reader keeps its position.
+    // After a backward jump, keep tracks already visited available for replay.
+    const firstPending = state.queueIndex + 1;
+    const originalIndex = unreadSelection.indexOf(state.track);
+    const pending = unreadSelection.slice(originalIndex + 1).filter(track => playedTracks.has(track) || !reading.has(track.article.id));
+    if (tracks.length === firstPending + pending.length &&
+        pending.every((track, i) => track === tracks[firstPending + i])) return false;
+
+    const focused = queueList.contains(document.activeElement) ? tracks[Number(document.activeElement.dataset.listenIndex)] : null;
+    // createAudioQueue uses this same array for automatic and manual advance.
+    tracks.splice(firstPending, tracks.length - firstPending, ...pending);
+    drawQueue(state.queueIndex);
+    if (focused) {
+      const index = tracks.indexOf(focused);
+      queueList.children[index >= 0 ? index : state.queueIndex].firstElementChild.focus({preventScroll: true});
+    }
+    return true;
   }
 
   function drawPosition(elapsed, duration) {
@@ -147,23 +172,30 @@ function initListening(dock) {
   }
 
   function update(state) {
+    if (unreadSelection && state.queueIndex !== last) {
+      playedTracks.add(state.track);
+      if (state.queueIndex < last) refreshUnreadQueue(state);
+    }
     const {article, edition} = state.track;
     const duration = article.end - article.start;
     const elapsed = Math.max(0, Math.min(duration, state.position - article.start));
     const playing = state.phase === 'playing' || state.phase === 'loading';
     updateArticleLinks(playing || state.phase === 'paused');
     const hasNext = state.queueIndex < tracks.length - 1;
+    const followingRow = hasNext ? rows.get(tracks[state.queueIndex + 1].article.id) : null;
+    if (nextRow !== followingRow) {
+      nextRow?.card.removeAttribute('data-listen-up-next');
+      nextRow = followingRow;
+      nextRow?.card.setAttribute('data-listen-up-next', '');
+    }
     const label = playing ? '一時停止' : state.phase === 'error' ? 'もう一度試す' : state.phase === 'paused' ? '再開' : state.phase === 'finished' ? 'もう一度聴く' : '再生';
     if (state.queueIndex !== last) {
       if (activeRow) {
         activeRow.card.removeAttribute('data-listen-current');
         setToggle(activeRow.play, false, `${activeRow.title}を再生`);
       }
-      nextRow?.card.removeAttribute('data-listen-up-next');
       activeRow = rows.get(article.id);
       activeRow.card.setAttribute('data-listen-current', '');
-      nextRow = hasNext ? rows.get(tracks[state.queueIndex + 1].article.id) : null;
-      nextRow?.card.setAttribute('data-listen-up-next', '');
       title.textContent = article.title;
       detailTitle.textContent = article.title;
       articleLink.href = localUrl(article.id);
@@ -208,8 +240,9 @@ function initListening(dock) {
     if (!selection.length || index < 0) return;
     queue?.dispose();
     activeRow?.card.removeAttribute('data-listen-current');
-    nextRow?.card.removeAttribute('data-listen-up-next');
     tracks = selection;
+    unreadSelection = unreadFilter.getAttribute('aria-pressed') === 'true' ? selection.slice() : null;
+    playedTracks.clear();
     last = -1;
     drawQueue();
     const {voice} = tracks[index].edition;
@@ -288,6 +321,9 @@ function initListening(dock) {
     if (AUDIO_RATES.includes(rate)) { queue?.setRate(rate); savePlayRate(window, rate); }
   });
   document.addEventListener('article-filter-change', updateAvailability);
+  reading.watch(() => {
+    if (queue && refreshUnreadQueue(queue.state())) update(queue.state());
+  });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') queue?.syncRate(); });
   window.addEventListener('pageshow', () => queue?.syncRate());
   if (session) {

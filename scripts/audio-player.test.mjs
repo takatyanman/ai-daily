@@ -262,6 +262,26 @@ test('a failed or interrupted next-edition load keeps the correct track selected
  queue.dispose();
 });
 
+test('replay and stop keep the original starting article after the unread queue changes', async () => {
+  const {queue, tracks, audio} = archiveFixture({startIndex: 2});
+  const startingTrack = tracks[2];
+  await queue.play();
+  await queue.select(0);
+  tracks.splice(1, 1); // The skipped article was marked read after returning to the first.
+  await queue.select(tracks.length - 1);
+  audio.paused = true;
+  audio.ended = true;
+  audio.dispatchEvent(new Event('ended'));
+  assert.equal(queue.state().phase, 'finished');
+  await queue.play();
+  assert.equal(queue.state().track, startingTrack);
+  assert.equal(audio.currentTime, startingTrack.article.start);
+  await queue.next();
+  queue.stop();
+  assert.equal(queue.state().track, startingTrack);
+  queue.dispose();
+});
+
 test('reading status is shared within the browser and can return an article to unread',()=>{
  const win = new EventTarget(), storage = new Map();
  win.localStorage = {getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};

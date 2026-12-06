@@ -13,7 +13,7 @@ const escapeAttribute = escapeHtml;
 const AUDIO_UI_REVISION = '20261127-figure-viewer';
 const AUDIO_PLAYER_REVISION = '20261204-listening';
 const INDEX_SEARCH_REVISION = '20261204-unread';
-const INDEX_LISTENING_REVISION = '20261205-card-replay';
+const INDEX_LISTENING_REVISION = '20261206-unread-queue';
 
 function absolute(path, baseUrl) {
   return new URL(path, baseUrl).href;
