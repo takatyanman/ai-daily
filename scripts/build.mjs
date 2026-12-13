@@ -44,7 +44,7 @@ export function validateReading(a){
  }
 }
 export function validateDay(day){
- if(!/^\d{4}-\d{2}-\d{2}$/.test(day.date)||!Array.isArray(day.articles)||day.articles.length!==3)throw Error('Each day must contain exactly three articles');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day.date)||!Array.isArray(day.articles)||day.articles.length<1||day.articles.length>3)throw Error('Each day must contain 1 to 3 articles');
  const ids=new Set();
  for(const [i,a] of day.articles.entries()){
   if(a.id!==`${day.date}-${i+1}`||ids.has(a.id))throw Error('Stable daily article IDs required');ids.add(a.id);
@@ -91,7 +91,7 @@ export function renderFeed({title,baseUrl,articles}){
  const items=articles.slice(0,30).map(a=>{
   const url=new URL(`articles/${a.id}.html`,base).href;
   const full=renderFeedBody(a,base);
-  const encoded=full.replaceAll(']]>',']]]]><![CDATA[>');
+  const encoded=full.replaceAll(']]>',']]]]><![CDATA[');
   const thumbnail=a.reading?`<media:thumbnail url="${xml(new URL(`illustrations/${a.id}-thumb.png`,base).href)}" width="640" height="360"/>`:'';
   return `<item><title>${xml(a.title)}</title><link>${xml(url)}</link><guid isPermaLink="true">${xml(url)}</guid><pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate><category>AI作成記事</category><category>${xml(a.category)}</category><description>${xml(a.summary)}</description>${thumbnail}<content:encoded><![CDATA[${encoded}]]></content:encoded></item>`;
  }).join('\n');
