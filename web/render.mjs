@@ -79,6 +79,7 @@ export function figureImageUrl(value) {
       return /^\/ai-daily\/figures\/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(?:png|jpe?g|webp)$/.test(url.pathname) && !url.search ? url.href : null;
     }
     return host === 'jreast.co.jp' || host.endsWith('.jreast.co.jp') ||
+      host === 'jrestartup.co.jp' || host.endsWith('.jrestartup.co.jp') ||
       host === 'prtimes.jp' || host.endsWith('.prtimes.jp') || host === 'prcdn.freetls.fastly.net' || host === 'upload.wikimedia.org' || host === 'thumb.wikimedia.org' ? url.href : null;
   } catch {
     return null;
@@ -322,7 +323,7 @@ export function renderIndex({ title = 'あなたの朝の3本', baseUrl, article
   const entries = Array.isArray(articles) ? articles : [];
   const latestDate = entries.length ? publishedDate(entries[0].publishedAt) : '';
   const content = `    <section class="intro" aria-labelledby="page-title">
-      <div class="intro-heading"><h1 id="page-title">JR東日本を聴く・読む</h1>${latestDate ? `<p class="edition-date">最新号　${latestDate}</p>` : ''}</div>
+      <div class="intro-heading"><h1 id="page-title">JR東日本を聴く・読む</h1>${latestDate ? `<p class="edition-date">最新号 ${latestDate}</p>` : ''}</div>
       <p class="intro-description">JR東日本の発表や鉄道の仕組みを、毎朝3本の記事で。</p>
     </section>
     <section class="article-list-section" aria-labelledby="articles-title">
