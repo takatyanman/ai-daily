@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-16",
+  "articles": [
+    {
+      "id": "2026-12-16-1",
+      "title": "「広域品川圏」はなぜ2拠点でつくるのか――自営電源とまちづくりから読み解く",
+      "kind": "解説",
+      "category": "まちづくり・生活ソリューション",
+      "publishedAt": "2026-12-16T02:45:00+09:00",
+      "summary": "高輪と大井町を5分で結ぶ広域品川圏の狙いを、年1,000億円超の不動産基盤と自営電源を活かした都市防災から解説。",
+      "body": "京浜東北線で高輪ゲートウェイ駅と大井町駅はわずか2駅・約5分の距離にあります。JR東日本が2026年3月28日に「広域品川圏」として両拠点を同時に動かしたのは、駅ごとの開発を超えた相乗効果を狙うためです。\n\n同圏域でJR東日本グループが保有するビル床面積は約150万㎡、営業収益は年1,000億円超にのぼります。1つの施設に機能を詰め込むのではなく、エリア全体で働き方・暮らし・文化を補い合う設計へ舵を切りました。\n\nTAKANAWA GATEWAY CITYは文化施設や住宅を備え、新しい暮らしや技術の実験場を担います。一方、大井町駅に隣接するOIMACHI TRACKSは、品川区との連携や旧大井工場のレンガ・サッシ継承など地域密着の色合いが強い拠点です。\n\n両拠点をつなぐデジタル基盤として位置づけられたのがSuicaです。2027年春の実証に先立ち、2026年春には両拠点でウォークスルー改札の体験会が開かれ、鉄道移動と街での体験をシームレスに結ぶ仕組みが試されています。\n\nもう一つ見逃せないのが、災害時の事業継続（BCP）と地域防災です。TAKANAWA GATEWAY CITYとOIMACHI TRACKSの双方で、JR東日本の自営電源を用いた複数系統の電力供給と非常用発電機が組み込まれています。\n\n品川区と防災協定を結んだOIMACHI TRACKSでは、約3,000人の帰宅困難者が72時間滞在できます。各拠点の防災投資額や維持費の内訳は公式発表で非公開ですが、鉄道インフラの電力を街の安心へ転用する点がJRならではの強みです。",
+      "reading": {
+        "hook": "高輪ゲートウェイと大井町を2駅・約5分で結ぶ「広域品川圏」。なぜ単体の駅ビルではなく2拠点の面で開発し、自営電源まで組み込むのかを紐解きます。",
+        "takeaways": [
+          "広域品川圏の保有床面積は約150万㎡、営業収益は年1,000億円超の規模",
+          "高輪は実験・文化、大井町は地域密着と役割分担しSuicaで回遊を接続",
+          "両拠点に自営電源の複数系統を導入し、大井町は約3,000人が72時間滞在可能"
+        ],
+        "action": "高輪ゲートウェイ駅や大井町駅を訪れる機会があれば、駅と街区を結ぶ歩行者デッキやSuica連携サービス、防災表示の位置に注目してみてください。",
+        "sections": [
+          {
+            "heading": "駅単体ではなく「圏域」で価値をつくる理由",
+            "start": 0
+          },
+          {
+            "heading": "高輪と大井町、役割分担が生む回遊性",
+            "start": 2
+          },
+          {
+            "heading": "鉄道会社の強み「自営電源」が支える都市防災",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "広域品川圏を支える2拠点と共通インフラ",
+          "items": [
+            {
+              "label": "高輪拠点",
+              "text": "文化・居住・実証実験の場。自営電源の複数系統でBCPを強化",
+              "icon": "home"
+            },
+            {
+              "label": "大井町拠点",
+              "text": "品川区と防災協定。約3,000人が72時間滞在できる複合街区",
+              "icon": "bolt"
+            },
+            {
+              "label": "つなぐ基盤",
+              "text": "京浜東北線約5分×SuicaのLX基盤で2拠点の回遊と体験を統合",
+              "icon": "train"
+            }
+          ],
+          "caption": "駅単体の再開発から、鉄道・Suica・自営電源で面を支える圏域モデルへ（JR東日本2026年2月19日発表資料より構成）。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/TAKANAWA_GATEWAY_CITY_-_Residence_Tower_walk_way_02.jpg/960px-TAKANAWA_GATEWAY_CITY_-_Residence_Tower_walk_way_02.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:TAKANAWA_GATEWAY_CITY_-_Residence_Tower_walk_way_02.jpg",
+            "alt": "TAKANAWA GATEWAY CITYのレジデンス棟へつながる歩行者デッキの様子",
+            "caption": "TAKANAWA GATEWAY CITYのレジデンス棟へ続く歩行者デッキ（2026年9月撮影）",
+            "sourceTitle": "Wikimedia Commons「File:TAKANAWA_GATEWAY_CITY - Residence Tower walk way 02.jpg」",
+            "credit": "Wikimedia Commons（CC0 1.0）",
+            "commentary": "改札から段差なく街区へ広がるペデストリアンデッキに注目です。働く場だけでなく居住や文化のエリアまで歩いてつなぐ設計が、街全体を実験場にする土台になっています。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons CC0 1.0 Universal",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/OIMACHI_TRACKS_01.jpg/960px-OIMACHI_TRACKS_01.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:OIMACHI_TRACKS_01.jpg",
+            "alt": "大井町駅に隣接して開発されたOIMACHI TRACKSの外観",
+            "caption": "大井町駅に隣接して開発されたOIMACHI TRACKS（2025年11月撮影）",
+            "sourceTitle": "Wikimedia Commons「File:OIMACHI TRACKS 01.jpg」",
+            "credit": "電車(新幹線)でゴー！ / Wikimedia Commons（CC0 1.0）",
+            "commentary": "高輪ゲートウェイ駅から京浜東北線で約5分の大井町駅に直結する外観です。旧大井工場の記憶を継承しつつ、平時の賑わいと災害時の約3,000人受入機能を1つの街区にまとめています。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons CC0 1.0 Universal",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "JR東日本「広域品川圏の共創まちづくり 2026年3月28日 本格始動！」（2026年2月19日）",
+          "url": "https://www.jreast.co.jp/press/2025/20260219_ho03.pdf"
+        },
+        {
+          "title": "PR TIMES「広域品川圏の共創まちづくり 2026年3月28日 本格始動！」（2026年2月19日）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000039.000151981.html"
+        },
+        {
+          "title": "Wikimedia Commons「File:TAKANAWA_GATEWAY_CITY - Residence Tower walk way 02.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:TAKANAWA_GATEWAY_CITY_-_Residence_Tower_walk_way_02.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「File:OIMACHI_TRACKS 01.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:OIMACHI_TRACKS_01.jpg"
+        }
+      ]
+    }
+  ]
+}
