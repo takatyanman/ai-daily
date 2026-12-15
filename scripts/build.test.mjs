@@ -27,8 +27,11 @@ function connectedEditions(){
  return {older,newer,article:newer.articles[0],articles:[...newer.articles,...older.articles],target};
 }
 test('the visual edition has three stable, sourced articles',()=>{assert.equal(validateDay(day).length,3);});
-test('partial editions, invalid IDs and reference protocols are rejected',()=>{
- for(const modify of [d=>d.articles.pop(),d=>d.articles[0].id='wrong',d=>d.articles[0].sources[0].url='javascript:alert(1)',d=>d.articles[0].publishedAt='invalid']){
+test('partial editions of one or two articles are accepted',()=>{
+ for(const count of [1,2]){const copy=structuredClone(day);copy.articles=copy.articles.slice(0,count);assert.equal(validateDay(copy).length,count);}
+});
+test('empty or oversized editions, invalid IDs and reference protocols are rejected',()=>{
+ for(const modify of [d=>d.articles=[],d=>d.articles.push({...d.articles[0],id:`${d.date}-4`}),d=>d.articles[0].id='wrong',d=>d.articles[0].sources[0].url='javascript:alert(1)',d=>d.articles[0].publishedAt='invalid']){
   const copy=structuredClone(day);modify(copy);assert.throws(()=>validateDay(copy));
  }
 });
