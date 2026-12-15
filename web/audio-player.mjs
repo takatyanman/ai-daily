@@ -35,7 +35,7 @@ export function validateAudioManifest(manifest, {manifestUrl, pageUrl, articleId
   if (typeof day.url !== 'string' || !new RegExp(`^${date}-[a-f0-9]{12}\\.mp3$`).test(day.url) || !HASH.test(day.sha256 || '') || !day.url.endsWith(`-${day.sha256.slice(0, 12)}.mp3`)) invalid('audio-url');
   const audioUrl = new URL(day.url, location);
   if (audioUrl.protocol !== 'https:' || audioUrl.origin !== location.origin || audioUrl.pathname !== location.pathname.replace(/index\.json$/, day.url) || audioUrl.search || audioUrl.hash) invalid('audio-url');
-  if (!Number.isFinite(day.duration) || day.duration <= 0 || !Array.isArray(day.articles) || day.articles.length !== 3) invalid('audio-chapters');
+  if (!Number.isFinite(day.duration) || day.duration <= 0 || !Array.isArray(day.articles) || day.articles.length < 1 || day.articles.length > 3) invalid('audio-chapters');
   let previousEnd = 0;
   const articles = day.articles.map((article, index) => {
     if (article?.id !== `${date}-${index + 1}` || typeof article.title !== 'string' || !article.title.trim() || !HASH.test(article.articleHash || '') || !Number.isFinite(article.start) || !Number.isFinite(article.end) || article.start < 0 || article.end <= article.start || article.start < previousEnd - 0.001 || article.end > day.duration + 0.001) invalid('audio-chapters');
