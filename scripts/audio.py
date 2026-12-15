@@ -107,8 +107,8 @@ def validate_day(day: object, filename: str) -> dict:
     except ValueError as exc:
         raise AudioError(f"Invalid edition date in {filename}") from exc
     articles = day.get("articles")
-    if not isinstance(articles, list) or len(articles) != 3:
-        raise AudioError(f"Exactly three articles required in {filename}")
+    if not isinstance(articles, list) or not 1 <= len(articles) <= 3:
+        raise AudioError(f"One to three articles required in {filename}")
     for index, article in enumerate(articles, 1):
         if not isinstance(article, dict) or article.get("id") != f"{date}-{index}":
             raise AudioError(f"Invalid article ID in {filename}")
@@ -632,8 +632,8 @@ def validate_archive_day(date: str, entry: object, source: dict | None) -> None:
             not 0 < duration <= 3 * MAX_ARTICLE_SECONDS):
         raise AudioError(f"Invalid published audio URL, digest, or duration: {date}")
     articles = entry.get("articles")
-    if not isinstance(articles, list) or len(articles) != 3:
-        raise AudioError(f"Published audio requires exactly three chapters: {date}")
+    if not isinstance(articles, list) or not 1 <= len(articles) <= 3:
+        raise AudioError(f"Published audio requires one to three chapters: {date}")
     cursor = 0
     for index, chapter in enumerate(articles):
         if (not isinstance(chapter, dict) or chapter.get("id") != f"{date}-{index + 1}" or
