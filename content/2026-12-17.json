@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-17",
+  "articles": [
+    {
+      "id": "2026-12-17-1",
+      "title": "品川駅のホーム屋根に「曲がる太陽電池」を載せる理由――軽量フィルム型が拓く駅GX",
+      "kind": "ニュース",
+      "category": "脱炭素・GX",
+      "publishedAt": "2026-12-17T02:25:00+09:00",
+      "summary": "JR東日本が品川駅3・4番線屋根にフィルム型ペロブスカイト太陽電池を初本格導入。耐荷重の壁を越える狙いと検証ポイントを整理します。",
+      "body": "駅のホーム屋根は広くて日当たりも良さそうなのに、太陽光パネルがずらっと並ぶ光景はあまり見かけません。実は従来の太陽電池は重く、既設のホーム屋根では耐荷重やスペースの制約で置ける場所が限られていました。\n\nそこでJR東日本は2026年11月26日、品川駅第二ホーム（3・4番線）の屋根に「フィルム型ペロブスカイト太陽電池」を導入すると発表しました。同社の鉄道施設では初の本格導入で、2027年度上期の使用開始を予定しています。\n\n今回設置するのは、積水ソーラーフィルム製の48枚・計69㎡です。発電容量は5.28kW、想定年間発電量は約5,800kWhで、発電した電力はホームの照明やホーム事務室の照明・コンセントなどに使われます。\n\n薄くて軽く曲げやすいフィルム型なら、重いガラス製パネルを載せにくかった駅ホームの屋根にも設置できます。今回は環境省・経産省・国交省の連携補助金（令和8年度脱炭素成長型経済構造移行推進対策費補助金）の採択を受けて進めます。\n\nここで押さえたいのは、年5,800kWhという発電量そのものの大きさではありません。この導入の狙いは、列車の振動や風圧、日照条件がある実際の駅施設で、発電性能や施工性、設置環境への適用性を検証し知見をためる点にあります。\n\nなお、設置費用や補助金額、耐久年数・交換周期といった採算面の数値は公式発表では非公開です。今後、品川駅での実証データが他の駅ホームや車両基地へ横展開できる水準かどうかが「ゼロカーボン・チャレンジ2050」の次の見どころになります。",
+      "reading": {
+        "hook": "重い従来型パネルを載せにくかった駅のホーム屋根。品川駅3・4番線にJR東日本初のフィルム型ペロブスカイト太陽電池が入る理由を紐解きます。",
+        "takeaways": [
+          "品川駅3・4番線屋根に48枚（69㎡・5.28kW）を設置し2027年度上期開始予定",
+          "軽量・柔軟なフィルム型により、重量制約のあった既設ホーム屋根への設置を検証",
+          "想定発電量は年約5,800kWh。発電量より鉄道施設での施工性・適用性の知見蓄積が主眼"
+        ],
+        "action": "品川駅3・4番線（京浜東北線など）を使う際、ホーム上部の屋根構造を見上げて「重い設備を載せにくい理由」をイメージしてみてください。",
+        "sections": [
+          {
+            "heading": "なぜ駅ホーム屋根に太陽光パネルが少なかったのか",
+            "start": 0
+          },
+          {
+            "heading": "品川駅3・4番線での導入規模と電力の使い道",
+            "start": 2
+          },
+          {
+            "heading": "「年5,800kWh」の先にある横展開のチェック軸",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来型とフィルム型ペロブスカイト太陽電池の比較",
+          "items": [
+            {
+              "label": "従来の課題",
+              "text": "パネルが重く設置制約が大きい。既設駅ホーム屋根には載せにくい",
+              "icon": "home"
+            },
+            {
+              "label": "フィルム型",
+              "text": "軽量・柔軟で品川駅69㎡に48枚設置。照明や事務室電源に活用",
+              "icon": "bolt"
+            },
+            {
+              "label": "次の検証軸",
+              "text": "振動・風圧下の性能と施工性を確認し、他の鉄道アセットへ展開",
+              "icon": "check"
+            }
+          ],
+          "caption": "重量の制約を越えて駅ホーム屋根を創エネ拠点へ変える試み（JR東日本2026年11月26日発表資料より構成）。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/JR_Shinagawa_Station_Platform_3.jpg/960px-JR_Shinagawa_Station_Platform_3.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_Shinagawa_Station_Platform_3.jpg",
+            "alt": "JR品川駅3番線（第二ホーム）のホームと屋根構造の様子",
+            "caption": "設置対象となるJR品川駅第二ホーム（3番線側）と屋根構造（2019年6月撮影）",
+            "sourceTitle": "Wikimedia Commons「File:JR Shinagawa Station Platform 3.jpg」",
+            "credit": "Mister0124 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "ホームを支える柱と屋根のつくりに注目です。既設の駅ホーム屋根は重い機器を載せる前提で設計されていないため、軽量なフィルム型で耐荷重の壁を越える意味が生まれます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Perovskite_solar_cell.jpg/960px-Perovskite_solar_cell.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perovskite_solar_cell.jpg",
+            "alt": "研究者が手に持つ薄型・柔軟なフィルム型ペロブスカイト太陽電池モジュールの参考写真",
+            "caption": "薄型・柔軟なフィルム型ペロブスカイト太陽電池の参考例（NREL撮影／品川駅導入品とは別製品）",
+            "sourceTitle": "Wikimedia Commons「File:Perovskite solar cell.jpg」",
+            "credit": "Dennis Schroeder / NREL / Wikimedia Commons（Public Domain）",
+            "commentary": "指先で軽々と持てる薄さと柔らかさが特徴です（品川駅では積水ソーラーフィルム製を導入）。重い架台を減らせるため、鉄道施設特有の施工制約を和らげる技術として期待されています。",
+            "usage": "licensed",
+            "licenseTitle": "Public Domain (U.S. Federal Government / NREL)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "JR東日本「品川駅ホーム屋根にフィルム型ペロブスカイト太陽電池を導入」（2026年11月26日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261126_ho03.pdf"
+        },
+        {
+          "title": "PR TIMES「品川駅ホーム屋根にフィルム型ペロブスカイト太陽電池を導入」（2026年11月26日）",
+          "url": "https://prtimes.jp/main/html/rd/p/000001581.000017557.html"
+        },
+        {
+          "title": "Wikimedia Commons「File:JR Shinagawa Station Platform 3.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_Shinagawa_Station_Platform_3.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「File:Perovskite solar cell.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:Perovskite_solar_cell.jpg"
+        }
+      ]
+    }
+  ]
+}
