@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-19",
+  "articles": [
+    {
+      "id": "2026-12-19-1",
+      "title": "「ドライバレス運転＝無人」ではない？山手線と上越新幹線で進むGOA3の仕組みと工程",
+      "kind": "解説",
+      "category": "JR東日本の基礎知識",
+      "publishedAt": "2026-12-19T02:58:00+09:00",
+      "summary": "2026年12月8日発表の山手線・上越新幹線ドライバレス運転（GOA3）計画を解説。無人運転（GOA4）との違いと2030年代中頃までの段階工程を整理します。",
+      "body": "「列車のドライバレス運転」と聞くと、乗務員が誰も乗らない完全無人の電車を想像しがちです。しかしJR東日本が2030年代中頃に目指す「GOA3」は、運転士は乗らない一方で、係員が引き続き乗務する仕組みです。\n\nJR東日本は2026年12月8日、経営ビジョン「勇翔2034」で掲げるドライバレス運転（GOA3）を山手線と上越新幹線で実現する具体工程を発表しました。出発から停車までをATO（自動列車運転装置）が担い、省エネや速やかな遅延回復も狙います。\n\n山手線（34.5km）では2027年から地上・車上設備の工事に着手します。2028年頃にATOを導入し、2030年頃までにワンマン運転、2031年頃までに無線式列車制御（ATACS）と高性能なi-ATOを整え、2035年頃までにGOA3を目指します。\n\nもう一方の上越新幹線は段階を踏んで世界初の営業新幹線ドライバレスへ進みます。2028年度に長岡〜新潟新幹線車両センター間（60.8km）で自動運転（GOA2）を始め、2029年度には新潟駅〜車両センター間の回送列車で係員も乗らないGOA4を目指します。\n\nそのうえで2030年代中頃に、東京〜新潟間の営業列車でGOA3を実現する計画です。営業列車では引き続き係員が乗務して案内放送や機器操作を担い、非常時は指令員と連携して対応することで乗客の安心と省力化を両立します。\n\nなお、両線区での地上・車上設備の総投資額や具体的な要員削減幅は公式発表では非公開です。自動運転ニュースを読む際は「GOA2〜4のどの段階か」と「回送列車か営業列車か」を分けて見ると進捗の現在地がクリアに見えてきます。",
+      "reading": {
+        "hook": "ドライバレス運転は「完全に誰も乗らない列車」ではありません。2030年代中頃に山手線と上越新幹線で進むGOA3の仕組みと段階工程を整理します。",
+        "takeaways": [
+          "GOA3は運転士なしでATOが自動運転しつつ、係員が乗務して案内や非常時対応を担う段階",
+          "山手線（34.5km）はATO→ワンマン→ATACS/i-ATOを経て2035年頃までにGOA3を目指す",
+          "上越新幹線は2028年度GOA2、2029年度回送GOA4を経て2030年代中頃に営業GOA3へ"
+        ],
+        "action": "鉄道の自動運転ニュースを見かけたら、まず「GOA2・3・4のどれか」と「回送か営業列車か」の2点をチェックしてみてください。",
+        "sections": [
+          {
+            "heading": "まず押さえたい「GOA3」と「完全無人」の違い",
+            "start": 0
+          },
+          {
+            "heading": "山手線（34.5km）と上越新幹線それぞれの段階工程",
+            "start": 2
+          },
+          {
+            "heading": "乗務する係員の役割とニュースを読む2つの軸",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "鉄道の自動運転レベル（GOA2・GOA3・GOA4）の違い",
+          "items": [
+            {
+              "label": "GOA2",
+              "text": "運転士が前頭に乗務しATOが自動加減速（上越2028年度〜）",
+              "icon": "train"
+            },
+            {
+              "label": "GOA3",
+              "text": "運転士なし・係員が乗務し案内や非常対応（2030年代中頃〜）",
+              "icon": "check"
+            },
+            {
+              "label": "GOA4",
+              "text": "係員も乗務しない完全自動運転（2029年度回送で先行）",
+              "icon": "bolt"
+            }
+          ],
+          "caption": "GOA3は運転操作を自動化しつつ、係員と指令員の連携で安心を保つ段階（JR東日本2026年12月8日発表資料より構成）。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/JR_EAST_YAMANOTE_LINE_E235.jpg/960px-JR_EAST_YAMANOTE_LINE_E235.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_EAST_YAMANOTE_LINE_E235.jpg",
+            "alt": "JR東日本の山手線を走るE235系電車の編成写真",
+            "caption": "2028年頃のATO導入から段階的にGOA3を目指す山手線（E235系）",
+            "sourceTitle": "Wikimedia Commons「File:JR EAST YAMANOTE LINE E235.jpg」",
+            "credit": "Vlchang / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "高頻度で走る首都圏の環状線・山手線では、ホームドア整備に加え、ATO・ワンマン化・無線式列車制御（ATACS）とステップを刻んで安全性を確かめながらGOA3へ進みます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Shinkansen_E7.png/960px-Shinkansen_E7.png",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shinkansen_E7.png",
+            "alt": "上越新幹線などで運用されるJR東日本E7系新幹線車両の外観写真",
+            "caption": "2028年度に長岡〜新潟車両センター間でGOA2、2030年代中頃に営業GOA3を目指す上越新幹線（E7系）",
+            "sourceTitle": "Wikimedia Commons「File:Shinkansen E7.png」",
+            "credit": "Bucyrus / Wikimedia Commons（CC BY-SA 3.0）",
+            "commentary": "高速運転の新幹線では、まず新潟エリアの回送列車で係員も乗らないGOA4を先行検証し、その知見を土台に東京〜新潟間の営業列車（GOA3）へ広げる二段構えが特徴です。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "JR東日本「2030年代中頃に山手線および上越新幹線でドライバレス運転を実現」（2026年12月8日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261208_ho01.pdf"
+        },
+        {
+          "title": "JR東日本「新幹線にドライバレス運転を導入します」（2024年9月10日）",
+          "url": "https://www.jreast.co.jp/press/2024/20240910_ho03.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「File:JR EAST YAMANOTE LINE E235.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_EAST_YAMANOTE_LINE_E235.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「File:Shinkansen E7.png」",
+          "url": "https://commons.wikimedia.org/wiki/File:Shinkansen_E7.png"
+        }
+      ]
+    }
+  ]
+}
