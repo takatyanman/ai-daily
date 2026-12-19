@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-20",
+  "articles": [
+    {
+      "id": "2026-12-20-1",
+      "title": "IC非対応駅でもスマホ定期券？2027年3月開始「みせるモバイル定期券」の仕組みと狙い",
+      "kind": "ニュース",
+      "category": "Suica・デジタル",
+      "publishedAt": "2026-12-20T02:20:00+09:00",
+      "summary": "2027年3月13日開始の「みせるモバイル定期券」を解説。IC改札を増設せずスマホ画面提示で地方駅の利便性とコストを両立する工夫と注意点を整理します。",
+      "body": "Suica未対応の駅を含む定期券を買うために、わざわざみどりの窓口がある駅まで出向いた経験はありませんか。一方でJR東日本にとっても、利用者の少ない全駅へ高価なIC改札機を並べるのは維持費の負担が大きい課題でした。\n\nその板挟みを解く新サービスが、2027年3月13日始発から始まる「みせるモバイル定期券」です。発着駅の片方または両方がIC非対応駅でも、自宅からモバイルSuicaアプリで通勤・通学定期券を購入できるようになります。\n\n使い方はハイブリッド型です。IC対応駅ではこれまで通り自動改札にタッチして通過し、IC非対応駅や車内ではアプリの定期券画面を係員に見せて利用します。画面には偽造防止のため背景動画と現在時刻が表示されます。\n\n発売範囲はJR東日本線完結なら営業キロ60km以内、JR東海線にまたがる場合は100km以内です。経営ビジョン「勇翔2034」の「Suica Renaissance」の一環で、設備投資を抑えつつ磁気定期券や窓口業務の負荷を下げる狙いがあります。\n\nただし、通常のモバイルSuica定期券と全く同じではない点には注意が必要です。有効期間中はチャージ残高を使った定期券区間外の鉄道利用や新幹線eチケットなどが使えないため、区間外は別のICカードやきっぷが必要になります。\n\nなお、開発費や窓口・発券コストの具体的な削減額は公式発表では非公開です。全駅へハード設備を敷き詰める代わりにスマホ画面で補う発想は、人口減少下の地方路線で利便性とコストを両立させる実践的な一手と言えます。",
+      "reading": {
+        "hook": "Suica非対応の駅に全部IC改札を置くのは大変。でも磁気定期券を買いに行くのも不便。その両方を解く「みせるモバイル定期券」の工夫を読み解きます。",
+        "takeaways": [
+          "2027年3月13日開始。IC非対応駅を含む定期券（JR東日本完結60km以内）をアプリで購入可能",
+          "IC対応駅はタッチ、IC非対応駅・車内は背景動画と時刻入りの画面提示でハイブリッド利用",
+          "有効期間中は定期券区間外の鉄道チャージ利用が不可など制約あり（バス・物販は利用可）"
+        ],
+        "action": "地方のIC非対応駅や窓口を使う機会があれば、「改札機を増設する代わりにアプリで置き換えられる手続き」がほかにないか考えてみてください。",
+        "sections": [
+          {
+            "heading": "地方駅の定期券が抱えていた「窓口と設備費」の板挟み",
+            "start": 0
+          },
+          {
+            "heading": "タッチと画面提示を組み合わせるハイブリッドの仕組み",
+            "start": 2
+          },
+          {
+            "heading": "利用前に知っておきたい制約とコスト構造の視点",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来の磁気定期券と「みせるモバイル定期券」の違い",
+          "items": [
+            {
+              "label": "購入方法",
+              "text": "窓口・券売機へ行く必要から、自宅スマホで決済購入へ",
+              "icon": "chat"
+            },
+            {
+              "label": "改札の通り方",
+              "text": "IC駅はタッチ、非対応駅は動画・時刻入りの画面を提示",
+              "icon": "check"
+            },
+            {
+              "label": "注意点",
+              "text": "定期区間外の鉄道チャージ利用は不可（バス・物販は可）",
+              "icon": "clock"
+            }
+          ],
+          "caption": "IC改札を全駅に新設せず、ソフト側の工夫で地方駅の利便性と運営コストを両立（JR東日本2026年11月・12月発表より構成）。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/JRE-Shinjuku-STA_Central-east-Gate.jpg/960px-JRE-Shinjuku-STA_Central-east-Gate.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE-Shinjuku-STA_Central-east-Gate.jpg",
+            "alt": "JR東日本・新宿駅中央東改札に並ぶ自動改札機の様子",
+            "caption": "IC利用可能駅では自動改札機にタッチして通過（参考：JR東日本・新宿駅中央東改札）",
+            "sourceTitle": "Wikimedia Commons「File:JRE-Shinjuku-STA Central-east-Gate.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "都市部の大規模な自動改札機は高速処理に強い一方、導入・保守コストも大きくなります。みせるモバイル定期券では、IC対応駅側はこうした既存改札をそのままタッチで通過できます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/JR_East_Kita-Yamagata_Station_East_Gate,_Yamagata_Pref_20240331.jpg/960px-JR_East_Kita-Yamagata_Station_East_Gate,_Yamagata_Pref_20240331.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_Kita-Yamagata_Station_East_Gate,_Yamagata_Pref_20240331.jpg",
+            "alt": "JR東日本・北山形駅東口の改札と窓口・券売機まわりの様子",
+            "caption": "地方駅の改札・窓口まわりの一例（参考：JR東日本・北山形駅東口 ※同駅は簡易Suica改札機設置駅）",
+            "sourceTitle": "Wikimedia Commons「File:JR East Kita-Yamagata Station East Gate, Yamagata Pref 20240331.jpg」",
+            "credit": "Mister0124 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "地方の小規模駅では設備を最小限に抑える工夫が不可欠です。IC未対応駅では高額な改札設備を置く代わりに、スマホ画面の目視確認を組み合わせる発想が活きてきます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "JR東日本「モバイルSuicaで購入できる定期券・Suicaグリーン券の範囲を拡大します！」（2026年11月5日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261105_ho01.pdf"
+        },
+        {
+          "title": "JR東日本「2027年3月13日、JR東日本のSuica利用可能エリアを1つに統合します」（2026年12月11日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261211_ho01.pdf"
+        },
+        {
+          "title": "PR TIMES「モバイルSuicaで購入できる定期券・Suicaグリーン券の範囲を拡大します！」（2026年11月5日）",
+          "url": "https://prtimes.jp/main/html/rd/p/000001565.000017557.html"
+        },
+        {
+          "title": "Wikimedia Commons「File:JRE-Shinjuku-STA Central-east-Gate.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE-Shinjuku-STA_Central-east-Gate.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「File:JR East Kita-Yamagata Station East Gate, Yamagata Pref 20240331.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_Kita-Yamagata_Station_East_Gate,_Yamagata_Pref_20240331.jpg"
+        }
+      ]
+    }
+  ]
+}
