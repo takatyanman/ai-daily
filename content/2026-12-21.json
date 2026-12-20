@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-21",
+  "articles": [
+    {
+      "id": "2026-12-21-1",
+      "title": "ベテランの目をスマートグラスで継承――JR東日本スタートアップ×Quarkの車両室内検査AI",
+      "kind": "ニュース",
+      "category": "JR東日本スタートアップ・事業創造",
+      "publishedAt": "2026-12-21T02:35:00+09:00",
+      "summary": "第14回DEMODAY優秀賞のQuarkが総合車両製作所（J-TREC）で進めるスマートグラス×AI室内検査実証を解説。現場動線を壊さない設計と本導入の壁を整理します。",
+      "body": "鉄道車両は工場から出荷する前に、車内の座席・ドア・案内表示・天井まで膨大な項目を人の目で検査します。確認部位が多く、どこを見終えたかや指摘内容の記録はベテランの経験や勘に頼りやすい工程でした。\n\nそこで2026年12月9日の第14回JR東日本スタートアッププログラムDEMODAYで優秀賞を受けた株式会社Quarkは、JR東日本グループの車両メーカー・総合車両製作所（J-TREC）で、スマートグラス×AIの現場実証を進めています。\n\n対象は検査項目が最も多い「完成車両の室内検査」で、実証期間は2026年8月〜2027年3月予定です。2026年11月から現場トライアルを始め、2027年3月末に向けて効果測定と改善を重ねています。\n\n仕組みで巧みなのは、作業員の動線を縛らない点です。確認マニュアルと号車ごとの進捗をスマートグラスに表示しつつ、検査の順番は作業員の判断に委ねることで、現場のやりやすさを保ったまま確認漏れを減らします。\n\n気づいた不具合は、声（AI音声認識で自動テキスト化）と写真撮影でその場でハンズフリー記録します。将来的には蓄積したデータを社内の検査表への転記や、製造工程の改善判断へつなげる設計です。\n\nなお、検査時間の削減率や導入費用、端末の装着負担、他工場・車両センターへの展開時期は公式発表では非公開です。本導入の成否は、工場の騒音・照明下での認識精度と既存検査表との連携コストをクリアできるかにかかっています。",
+      "reading": {
+        "hook": "出荷前の鉄道車両の室内検査は、確認項目が膨大でベテランの暗黙知に頼りがちです。J-TREC×Quarkのスマートグラス×AI実証の工夫と本導入の壁を読み解きます。",
+        "takeaways": [
+          "第14回DEMODAY優秀賞のQuarkが総合車両製作所（J-TREC）で完成車両の室内検査を実証中",
+          "スマートグラスで進捗を可視化しつつ検査順は作業員に委ね、発話と写真でハンズフリー記録",
+          "本導入の壁は工場の騒音・照明下での精度、装着負担、社内検査表との連携コストの3点"
+        ],
+        "action": "現場DXの事例を読むときは「作業員の既存の動きを縛っていないか」「記録が後工程の帳票までつながるか」の2点で見てみてください。",
+        "sections": [
+          {
+            "heading": "完成車両の室内検査に潜む「確認漏れと記録」の壁",
+            "start": 0
+          },
+          {
+            "heading": "J-TRECで進む実証と「順番を縛らない」UIの工夫",
+            "start": 2
+          },
+          {
+            "heading": "ハンズフリー記録の先にある本導入3つのハードル",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "flow",
+          "title": "Quark「スマートグラス×AI」車両室内検査の3ステップ",
+          "items": [
+            {
+              "label": "1. 進捗を可視化",
+              "text": "マニュアルと号車別状況をグラス表示。順番は作業員判断",
+              "icon": "check"
+            },
+            {
+              "label": "2. 声と写真で記録",
+              "text": "指摘箇所を発話（AI文字起こし）と撮影でハンズフリー保存",
+              "icon": "chat"
+            },
+            {
+              "label": "3. 検査表へ活用",
+              "text": "蓄積データを社内検査表への転記や工程改善へつなぐ構想",
+              "icon": "document"
+            }
+          ],
+          "caption": "暗黙知をデジタル資産に変え、技術継承と記録効率化を同時に狙う設計（Quark・JR東日本スタートアップ発表より構成）。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/JR_East_E235_series_interior_20170817.jpg/960px-JR_East_E235_series_interior_20170817.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_E235_series_interior_20170817.jpg",
+            "alt": "JR東日本E235系電車の車内（座席・つり革・ドア・天井・表示器）の様子",
+            "caption": "確認部位が多岐にわたる通勤電車の室内イメージ（参考：JR東日本E235系車内）",
+            "sourceTitle": "Wikimedia Commons「File:JR East E235 series interior 20170817.jpg」",
+            "credit": "Cfktj1596 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "座席・ドア・天井・液晶表示・手すりなど、車内には出荷前に確認すべき部位が密集しています。紙のチェック表を持ち歩かず視界の中で確認できる点がスマートグラスの強みです。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Abukuma-kyuko-AB900-AB3-20220125-130736.jpg/960px-Abukuma-kyuko-AB900-AB3-20220125-130736.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abukuma-kyuko-AB900-AB3-20220125-130736.jpg",
+            "alt": "総合車両製作所（J-TREC）横浜事業所から出場・輸送される新製車両の外観",
+            "caption": "総合車両製作所（J-TREC）横浜事業所から出荷される新製車両の例（阿武隈急行AB900系）",
+            "sourceTitle": "Wikimedia Commons「File:Abukuma-kyuko-AB900-AB3-20220125-130736.jpg」",
+            "credit": "LERK / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "J-TRECはJR東日本向けだけでなく他社向け車両も製造するグループの中核メーカーです。製造現場の検査DXが定着すれば、車両センターの保守検査などグループ内外への波及も期待されます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "JR東日本スタートアップ「『第14回JR東日本スタートアッププログラムDEMODAY』を開催しました」（2026年12月10日）",
+          "url": "https://jrestartup.co.jp/news/2026/12/177344/"
+        },
+        {
+          "title": "JR東日本スタートアップ「第14回JR東日本スタートアッププログラムDEMODAY in JR新宿駅 開催案内」（2026年11月25日）",
+          "url": "https://jrestartup.co.jp/news/2026/11/170816/"
+        },
+        {
+          "title": "株式会社Quark「『JR東日本スタートアッププログラム2026春』採択・J-TRECでの実証概要」（2026年12月9日）",
+          "url": "https://www.quark-inc.com/post/jre-startup-program-2026-spring"
+        },
+        {
+          "title": "Wikimedia Commons「File:JR East E235 series interior 20170817.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_E235_series_interior_20170817.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「File:Abukuma-kyuko-AB900-AB3-20220125-130736.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:Abukuma-kyuko-AB900-AB3-20220125-130736.jpg"
+        }
+      ]
+    }
+  ]
+}
