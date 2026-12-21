@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "id": "2026-12-22-1",
+      "title": "線路わきの信号機が減っていく理由――JR東日本の無線式列車制御「ATACS」の仕組み",
+      "kind": "解説",
+      "category": "JR東日本の基礎知識",
+      "publishedAt": "2026-12-22T02:45:00+09:00",
+      "summary": "仙石線・埼京線で稼働し、山手線や京浜東北線へ広がる無線式列車制御システム「ATACS」を解説。従来の軌道回路方式との違いと保守・自動運転への意義を整理します。",
+      "body": "線路わきに並ぶ信号機が消えていく路線があるのをご存じでしょうか。JR東日本が導入を広げる無線式列車制御システム「ATACS（アタックス）」は、従来の信号の仕組みを根底から変える鉄道インフラの要です。\n\nこれまでの鉄道では、レールに電気を流す「軌道回路」で一定区間ごとの列車有無を検知し、沿線に多数の地上信号機やケーブルを置いてきました。安全を支える一方、膨大な地上設備の点検・更新コストが重い課題でした。\n\nATACSはこの発想を逆転させます。列車自身が地上子と速度計で自分の位置を計算し、無線で地上装置へ送信します。地上装置は全列車の位置から「進んでよい限界位置」を割り出し、無線で各列車へ返してブレーキを制御します。\n\nこの結果、軌道回路や地上信号機といった設備を大幅にスリム化できます。さらに非常ボタン連動の自動停止や、列車の現在速度に合わせた踏切制御など、安全性と安定性の底上げにもつながります。\n\nJR東日本は2011年10月に仙石線（あおば通〜東塩釜間）、2017年11月に埼京線（池袋〜大宮間23.5km）へATACSを導入しました。今後は山手線（34.5km・2031年頃まで）や京浜東北線（大宮〜東神奈川間）へ広がる計画です。\n\nなお、山手線などへの具体的な設備投資額や保守費の削減幅は公式発表では非公開です。ATACSは単なる信号更新ではなく、地上設備の保守スリム化と将来のドライバレス運転（i-ATO・GOA3）を同時に支える土台として押さえておきたい技術です。",
+      "reading": {
+        "hook": "従来の鉄道を支えてきた「軌道回路と地上信号機」を無線へ置き換えるATACS。仙石線・埼京線から山手線へ広がる理由と仕組みを前後比較で整理します。",
+        "takeaways": [
+          "従来の軌道回路・地上信号機に代わり、列車が自ら位置を算出し無線で地上と双方向通信する",
+          "地上設備のスリム化で保守負荷を下げつつ、非常ボタン自動停止や踏切制御の高度化も実現",
+          "仙石線（2011年）・埼京線（2017年）に続き、山手線（2031年頃まで）等で自動運転の土台に"
+        ],
+        "action": "埼京線（池袋〜大宮間）や仙石線に乗る機会があれば、線路わきの地上信号機が少ないスッキリした景色と運転台側の表示を意識して見てみてください。",
+        "sections": [
+          {
+            "heading": "従来の「軌道回路＋地上信号機」が抱えていた保守の重み",
+            "start": 0
+          },
+          {
+            "heading": "列車と地上が無線で会話するATACSの仕組みとメリット",
+            "start": 2
+          },
+          {
+            "heading": "仙石線・埼京線から山手線へ――自動運転の土台としての意味",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来の信号方式（軌道回路）とATACS（無線式）の比較",
+          "items": [
+            {
+              "label": "位置検知",
+              "text": "従来の軌道回路（地上側）から、列車自身の位置算出＋無線送信へ",
+              "icon": "train"
+            },
+            {
+              "label": "地上設備",
+              "text": "沿線の地上信号機・ケーブルを大幅削減し、保守をスリム化",
+              "icon": "check"
+            },
+            {
+              "label": "発展性",
+              "text": "非常停止や踏切制御を高度化し、山手線i-ATO・GOA3の土台に",
+              "icon": "bolt"
+            }
+          ],
+          "caption": "地上設備に頼る制御から無線による双方向制御へ転換（JR東日本公式資料・2017年・2026年発表より構成）。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/JRE_205-3100_M16_cab_included_ATACS.jpg/960px-JRE_205-3100_M16_cab_included_ATACS.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_205-3100_M16_cab_included_ATACS.jpg",
+            "alt": "仙石線205系3100番台M16編成のATACS車上装置を搭載した運転台の様子",
+            "caption": "2011年10月にATACSを初導入した仙石線（205系3100番台）のATACS搭載運転台",
+            "sourceTitle": "Wikimedia Commons「File:JRE 205-3100 M16 cab included ATACS.jpg」",
+            "credit": "E3uematsu / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "地上信号機を目で追う従来の方式と違い、無線で受け取った停止位置や速度照査の情報が運転台へ直接届きます。ATACSはまず仙石線で実用化され、踏切制御まで実績を積みました。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/JR_East_E233-7000_Series_Saiky%C5%8D_Line_at_Itabashi_Station.jpg/960px-JR_East_E233-7000_Series_Saiky%C5%8D_Line_at_Itabashi_Station.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_E233-7000_Series_Saiky%C5%8D_Line_at_Itabashi_Station.jpg",
+            "alt": "ATACS導入区間である埼京線（池袋〜大宮間）の板橋駅を走るJR東日本E233系7000番台",
+            "caption": "2017年11月に首都圏で初めてATACSを導入した埼京線・池袋〜大宮間（板橋駅付近・E233系7000番台）",
+            "sourceTitle": "Wikimedia Commons「File:JR East E233-7000 Series Saikyō Line at Itabashi Station.jpg」",
+            "credit": "Hyper Maniac Man / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "高密度な首都圏路線への初適用となった埼京線（池袋〜大宮間23.5km）での安定稼働が、次の山手線（34.5km・2031年頃まで）や京浜東北線への展開を支える実績になっています。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "JR東日本「鉄道輸送基盤の充実・強化｜進行中の建設プロジェクト（ATACS）」",
+          "url": "https://www.jreast.co.jp/company/business_strategy/business/transportation/construction/base/"
+        },
+        {
+          "title": "JR東日本「埼京線への無線式列車制御システム（ATACS）の使用開始について」（2017年10月3日）",
+          "url": "https://www.jreast.co.jp/press/2017/20171004.pdf"
+        },
+        {
+          "title": "JR東日本「2030年代中頃に山手線および上越新幹線でドライバレス運転を実現」（2026年12月8日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261208_ho01.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「File:JRE 205-3100 M16 cab included ATACS.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE_205-3100_M16_cab_included_ATACS.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「File:JR East E233-7000 Series Saikyō Line at Itabashi Station.jpg」",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_E233-7000_Series_Saiky%C5%8D_Line_at_Itabashi_Station.jpg"
+        }
+      ]
+    }
+  ]
+}
