@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-23",
+  "articles": [
+    {
+      "id": "2026-12-23-1",
+      "title": "なぜ山手線と地方で値上げ幅が違う？JR東日本2026年運賃改定と「区分統合」の仕組み",
+      "category": "JR東日本の基礎知識",
+      "summary": "2026年3月実施のJR東日本運賃改定（全体7.1%増・年881億円増収見込み）を解説。首都圏の割安区分を幹線へ統合した仕組みと、通学定期・制度変更の狙いを整理します。",
+      "body": "2026年3月14日、JR東日本は1987年の会社発足以来、消費税率引き上げを除き初となる運賃改定を実施しました。全体の改定率は7.1％ですが、実は乗るエリアによって値上げ幅が大きく違います。\n\n背景にあるのが、国鉄時代から続いていた運賃区分の整理です。これまで首都圏には「幹線」より割安な「電車特定区間」と「山手線内」が設けられていましたが、今回の改定でこれらを廃止し「幹線」へ一本化しました。\n\nその結果、元から幹線だった区間の普通運賃は4.4％増、地方交通線は5.2％増にとどまりました。一方、割安区分から幹線へ統合された旧・電車特定区間は10.4％増、旧・山手線内は16.4％増と幅が大きくなっています。\n\n通学定期の扱いもエリアで分かれました。家計負担に配慮して幹線と地方交通線の通学定期は据え置かれた一方、旧・電車特定区間（8.0％増）と旧・山手線内（16.8％増）は幹線への統合に伴い改定されています。\n\n今回の改定では、国土交通大臣の上限変更認可のもと年881億円（増収率5.0％）の増収が見込まれています。特急料金やグリーン料金は据え置きつつ、オフピーク定期券（通常通勤定期の約15％割引）は継続・拡大されました。\n\nあわせて往復乗車券・連続乗車券の廃止や、JR他社またぎの「通算加算方式」導入も同時に実施されました。なお、改定後の2026年度通期の実際の増収着地や線区別の利用変化は、今回参照した申請・認可資料の時点では未公表です。",
+      "publishedAt": "2026-12-23T02:40:00+09:00",
+      "kind": "解説",
+      "sources": [
+        {
+          "title": "JR東日本「運賃の改定申請の認可について」（2025年8月1日）",
+          "url": "https://www.jreast.co.jp/press/2025/20250801_ho03.pdf"
+        },
+        {
+          "title": "JR東日本「運賃改定の詳細について」（2025年10月8日）",
+          "url": "https://www.jreast.co.jp/press/2025/20251008_ho03.pdf"
+        },
+        {
+          "title": "JR東日本「2026年3月14日に運賃改定を実施いたします」（パンフレット）",
+          "url": "https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/pamphlet.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「JRE Nishi-Funabashi-STA Gate.jpg」（MaedaAkihiko / CC0 1.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE_Nishi-Funabashi-STA_Gate.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「JR East Shizukuishi Station Gate in Shizukuishi Town, Iwate Pref 20250721.jpg」（Mister0124 / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_Shizukuishi_Station_Gate_in_Shizukuishi_Town,_Iwate_Pref_20250721.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "全体の改定率は7.1％なのに、なぜ旧・山手線内は16.4％増で幹線は4.4％増だったのでしょうか。",
+        "takeaways": [
+          "旧・電車特定区間と山手線内を「幹線」へ統合したため、首都圏ほど改定率が大きくなりました。",
+          "幹線・地方交通線の通学定期や特急料金は据え置き、バリアフリー料金は廃止して体系を整理しました。",
+          "改定率の平均だけでなく、区分統合・家計配慮・付帯制度の3層で読むと改定の全体像がつかめます。"
+        ],
+        "action": "今後の鉄道各社の運賃改定ニュースを見るときは、平均改定率だけでなく「割安区分の見直しがあるか」「通学定期やピーク時間帯の設計がどう組まれているか」を確認してみましょう。",
+        "sections": [
+          {
+            "heading": "同じJR東日本なのに改定率が違う理由",
+            "start": 0
+          },
+          {
+            "heading": "首都圏と地方で異なる改定率の正体",
+            "start": 2
+          },
+          {
+            "heading": "運賃改定と同時に動いた制度と経営の狙い",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "2026年3月改定での運賃区分の変化",
+          "items": [
+            {
+              "icon": "train",
+              "label": "旧・山手線内など",
+              "text": "割安区分を廃止し幹線へ統合。普通10.4〜16.4％増"
+            },
+            {
+              "icon": "home",
+              "label": "幹線・地方交通線",
+              "text": "区分を維持し普通4.4〜5.2％増。通学定期は据え置き"
+            },
+            {
+              "icon": "check",
+              "label": "付帯料金・制度",
+              "text": "バリアフリー料金と往復券を廃止。オフピーク定期は拡大"
+            }
+          ],
+          "caption": "全体改定率7.1％の内訳は一律ではなく、首都圏の割安区分統合と地方・通学定期への配慮を組み合わせた構造です。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/JRE_Nishi-Funabashi-STA_Gate.jpg/960px-JRE_Nishi-Funabashi-STA_Gate.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_Nishi-Funabashi-STA_Gate.jpg",
+            "alt": "JR東日本・西船橋駅の自動改札機と自動券売機が並ぶ切符売り場の様子",
+            "caption": "旧「電車特定区間」に含まれていた首都圏の主要駅・西船橋駅の改札口と切符売り場（2023年11月撮影）。",
+            "sourceTitle": "Wikimedia Commons「JRE Nishi-Funabashi-STA Gate.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC0 1.0）",
+            "commentary": "首都圏の主要駅では、これまで幹線より割安な「電車特定区間」が適用されていました。幹線への統合と同時に鉄道駅バリアフリー料金（10円）が廃止され、初乗りIC運賃は155円へ統一されています。",
+            "usage": "licensed",
+            "licenseTitle": "CC0 1.0 Universal Public Domain Dedication",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/JR_East_Shizukuishi_Station_Gate_in_Shizukuishi_Town,_Iwate_Pref_20250721.jpg/960px-JR_East_Shizukuishi_Station_Gate_in_Shizukuishi_Town,_Iwate_Pref_20250721.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_Shizukuishi_Station_Gate_in_Shizukuishi_Town,_Iwate_Pref_20250721.jpg",
+            "alt": "岩手県雫石町にあるJR東日本・雫石駅の改札口と券売機、みどりの窓口の様子",
+            "caption": "岩手県の田沢湖線・雫石駅の改札口と券売機（2025年7月撮影）。",
+            "sourceTitle": "Wikimedia Commons「JR East Shizukuishi Station Gate in Shizukuishi Town, Iwate Pref 20250721.jpg」",
+            "credit": "Mister0124 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "地方エリアの駅では「地方交通線」の運賃区分（幹線の賃率の1.1倍）が維持され、通学定期は据え置かれました。首都圏の区分統合と地方の家計配慮を分けている点がポイントです。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      }
+    }
+  ]
+}
