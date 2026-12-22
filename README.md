@@ -18,10 +18,10 @@
 
 ## 更新するデータ
 
-各日 content/YYYY-MM-DD.json に次を保存します。各日は必ず3記事です。
+各日 content/YYYY-MM-DD.json に次を保存します。各日は1〜3記事です。
 
 - date: 日本時間の日付
-- articles: id・title・category・summary・body・publishedAt・kind・sourcesを持つ3件
+- articles: id・title・category・summary・body・publishedAt・kind・sourcesを持つ1〜3件
 - id: YYYY-MM-DD-1、YYYY-MM-DD-2、YYYY-MM-DD-3。再試行でも同じIDを使用します。
 - kind: ニュースまたは解説。一般的な説明を最新ニュースとして扱いません。
 - sources: 1〜8件のtitleとHTTPS URL
