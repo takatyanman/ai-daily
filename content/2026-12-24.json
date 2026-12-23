@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-24",
+  "articles": [
+    {
+      "id": "2026-12-24-1",
+      "title": "線路を守る「鉄道林」を旅の香りへ――JR東日本スタートアップ×グリーディーの地域循環モデル",
+      "category": "JR東日本スタートアップ・事業創造",
+      "summary": "課題先行型「STARTUP ON DEMAND#5」で採択されたグリーディーとJR東日本仙台事業本部の共創を解説。鉄道林の間伐枝葉からスギ精油を抽出し、ホテル3館と観光列車「だてSATONO」で検証する地域循環モデルを整理します。",
+      "body": "東北の線路沿いには、吹雪や雪崩、土砂崩れから列車を守る「鉄道林」が広がっています。JR東日本は長年この森を管理してきましたが、間伐で出るスギの木材や枝葉は搬出の手間と費用が壁になり、多くが森に残されていました。\n\nこの現場課題を起点に動いたのが、課題先行型マッチング企画「STARTUP ON DEMAND#5」です。2026年7月に仙台市の株式会社グリーディーを採択し、JR東日本仙台事業本部設備部の土木技術ユニットと共創を進めました。\n\n第一弾として2026年11月19日に発売されたのが、鉄道林由来スギ精油を使った「森と、旅と。フォレストミスト」（17mL・税別2,200円）です。いきなり全国展開せず、2つの接点で需要を確かめています。\n\n宿泊体験と並行し、グリーディーの自社ブランド「天然回帰」公式オンラインショップでもテスト販売を実施しています。体験の満足度だけでなく、実際の購買につながるかを分けて見極める設計です。\n\nさらに2026年12月4日から仙台〜女川間で運行する観光列車「だてSATONO」車内でも、宮城県内の鉄道林由来スギ精油を使ったオリジナルアロマが設置されました。ラベル等は東北工業大学の学生がデザインしています。\n\n保守の副産物を「旅の体験」へ変える着眼点は鮮やかですが、事業として定着するには検証も欠かせません。なお、枝葉の採取・抽出コストやホテルでの購入転換率、継続導入の採算基準は公式発表では非公開です。",
+      "publishedAt": "2026-12-24T02:20:00+09:00",
+      "kind": "ニュース",
+      "sources": [
+        {
+          "title": "JR東日本スタートアップ「鉄道林資源を起点とした香りの地域循環モデルの実証実験を開始！」（2026年11月19日）",
+          "url": "https://jrestartup.co.jp/news/2026/11/174749/"
+        },
+        {
+          "title": "JR東日本仙台事業本部「今年の冬も『だて SATONO』を運行します」（2026年10月28日）",
+          "url": "https://www.jreast.co.jp/press/2026/sendai_j/20261028_s01.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「Hotel Metropolitan Sendai 2022-09.jpg」（掬茶 / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Hotel_Metropolitan_Sendai_2022-09.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「Series HB-E300 AH2 Date-SATONO.jpg」（MaedaAkihiko / CC0 1.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Series_HB-E300_AH2_Date-SATONO.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "線路を吹雪から守る「鉄道林」の間伐枝葉が、どうやってホテルや観光列車の香りに生まれ変わったのでしょうか。",
+        "takeaways": [
+          "搬出コストが壁だった鉄道林の間伐枝葉からスギ精油を抽出し、フレグランス商品へアップサイクルしました。",
+          "ホテルメトロポリタン3館での試用とECテスト販売を分け、体験評価と実際の購買意向を両面で検証しています。",
+          "鉄道アセット×地域共創は、未利用資源の活用だけでなく採取コストや継続導入の採算条件まで見るのが鍵です。"
+        ],
+        "action": "地域共創やアップサイクルの発表を読むときは、物語の良さだけでなく「自社グループ接点でどう購買検証するか」「回収・加工コストが続く仕組みか」を確認してみましょう。",
+        "sections": [
+          {
+            "heading": "維持管理で残っていた「鉄道林」の枝葉",
+            "start": 0
+          },
+          {
+            "heading": "ホテル3館とECで市場性を確かめる",
+            "start": 2
+          },
+          {
+            "heading": "観光列車へ広がる展開と本導入の壁",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "flow",
+          "title": "鉄道林の未利用資源を「旅の体験」へ変える流れ",
+          "items": [
+            {
+              "icon": "document",
+              "label": "現場の課題",
+              "text": "防災用の鉄道林で間伐枝葉の活用先が限られていた"
+            },
+            {
+              "icon": "bolt",
+              "label": "地域共創",
+              "text": "グリーディーとスギ精油を抽出しミストを商品化"
+            },
+            {
+              "icon": "home",
+              "label": "体験で検証",
+              "text": "ホテル3館（各約100個）と観光列車で試用・発信"
+            },
+            {
+              "icon": "check",
+              "label": "事業化判断",
+              "text": "EC購買動向とアンケートから継続導入を検討"
+            }
+          ],
+          "caption": "保守で生じる未利用資源を、地域スタートアップの技術とJRグループのホテル・観光列車に掛け合わせる循環設計です。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Hotel_Metropolitan_Sendai_2022-09.jpg/960px-Hotel_Metropolitan_Sendai_2022-09.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Metropolitan_Sendai_2022-09.jpg",
+            "alt": "仙台駅西口に隣接するホテルメトロポリタン仙台の外観",
+            "caption": "宿泊客向けテスト導入の対象3館の1つ、ホテルメトロポリタン仙台（2022年9月撮影）。",
+            "sourceTitle": "Wikimedia Commons「Hotel Metropolitan Sendai 2022-09.jpg」",
+            "credit": "掬茶 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "ホテルメトロポリタン仙台・仙台イースト・山形の3館で各館約100個を宿泊客へお試し提供し、アンケートで感想や購入意向を検証しています。自社グループ施設をテスト市場に使える点が強みです。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Series_HB-E300_AH2_Date-SATONO.jpg/960px-Series_HB-E300_AH2_Date-SATONO.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Series_HB-E300_AH2_Date-SATONO.jpg",
+            "alt": "仙石線を走行するJR東日本の観光列車「だて SATONO」（HB-E300系）",
+            "caption": "2026年12月から鉄道林由来アロマを車内設置する観光列車「だて SATONO」（2025年1月撮影）。",
+            "sourceTitle": "Wikimedia Commons「Series HB-E300 AH2 Date-SATONO.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC0 1.0）",
+            "commentary": "仙台〜女川間を走る観光列車の車内で香りを体験してもらうことで、沿線の鉄道林や地域への関心を高める狙いがあります。ホテルと列車の双方で旅の記憶と結びつけています。",
+            "usage": "licensed",
+            "licenseTitle": "CC0 1.0 Universal Public Domain Dedication",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        ]
+      }
+    }
+  ]
+}
