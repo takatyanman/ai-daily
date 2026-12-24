@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-25",
+  "articles": [
+    {
+      "id": "2026-12-25-1",
+      "title": "新幹線を「大きな揺れの前」に止める仕組み――JR東日本の早期地震検知と数秒の短縮",
+      "category": "JR東日本の基礎知識",
+      "summary": "JR東日本の新幹線早期地震検知システムを解説。沿線・海岸・内陸計135台の地震計と海底地震計、P波推定式改良で送電停止を平均2.6秒短縮した仕組みと、構造物耐震との多層投資を整理します。",
+      "body": "時速300km前後で走る新幹線は、大きな揺れ（S波）が来てからブレーキをかけてもすぐには止まれません。そこでJR東日本は、初期微動（P波）の段階で異常を捉える「新幹線早期地震検知システム」を運用しています。\n\n仕組みのカギは、地震計と電力インフラの直結にあります。沿線・海岸・内陸部の地震計（2019年時点で計135台）が揺れを検知すると、変電所からの送電を自動で止め、電気が切れた列車に非常ブレーキが働く設計です。\n\n太平洋沖の地震をさらに早く捉えるため、JR東日本は防災科学技術研究所の海底地震計も組み込みました。2017年11月から房総沖、2019年1月から茨城〜釧路沖の観測データを活用し、陸に届く前に検知します。\n\n2023年12月には鉄道総研との共同研究により、P波から地震規模を推定する計算式も改良しました。過去13地震の検証では送電停止まで平均3.9秒から1.3秒へ2.6秒短縮し、2022年福島県沖地震では3.1秒の短縮を確認しています。\n\n一方で、直下型地震のようにP波とS波の到達差が小さい場合、検知システムだけで揺れ前の完全停止はできません。そのためJR東日本は、橋脚の耐震補強や脱線防止ガードといった構造物側の対策と多層で組み合わせています。\n\n電力設備と構造物を連動させる防災投資は、自営電力網や自動運転など他の鉄道基盤とも深くつながっています。なお、早期地震検知の改良費用や耐震対策の線区別投資額の内訳は、今回参照した公開資料では非公開です。",
+      "publishedAt": "2026-12-25T02:10:00+09:00",
+      "kind": "解説",
+      "sources": [
+        {
+          "title": "JR東日本・鉄道総研「地震発生時に新幹線をさらに早く緊急停止させます ～新幹線早期地震検知システムの改良～」（2023年12月5日）",
+          "url": "https://www.jreast.co.jp/press/2023/20231205_ho03.pdf"
+        },
+        {
+          "title": "JR東日本 R&D「海底地震計を用いた早期地震検知手法の開発」",
+          "url": "https://www.jreast.co.jp/company/innovation/r-and-d/case_study/safety/earthquake_detection/"
+        },
+        {
+          "title": "JR東日本「地震対策の取組み状況について」（2019年6月）",
+          "url": "https://www.jreast.co.jp/press/2019/20190602.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「Series-E5-U13 Yamabiko-126.jpg」（MaedaAkihiko / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Series-E5-U13_Yamabiko-126.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「Shingashi River Bridge of the Tohoku Shinkansen.jpg」（掬茶 / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Shingashi_River_Bridge_of_the_Tohoku_Shinkansen.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "高速走行中の新幹線は、なぜ大きな揺れが来る前にブレーキをかけられるのでしょうか。",
+        "takeaways": [
+          "地震計がP波を捉えると変電所の送電を自動で止め、運転士の操作を待たずに非常ブレーキを働かせます。",
+          "海底地震計の組み込みとP波推定式の改良により、送電停止までの時間を検証平均2.6秒短縮しました。",
+          "直下型地震の制約があるため、早期検知だけでなく橋脚耐震や脱線防止ガードとの多層投資で安全を守ります。"
+        ],
+        "action": "鉄道の防災・安全投資を読むときは、早期検知の秒数短縮だけでなく「電力停止と構造物耐震のどちらを補う投資か」「自営電力や運転制御とどう連動するか」の視点で見てみましょう。",
+        "sections": [
+          {
+            "heading": "変電所の送電を止めて緊急ブレーキをかける",
+            "start": 0
+          },
+          {
+            "heading": "海底地震計と推定式改良で数秒を削る",
+            "start": 2
+          },
+          {
+            "heading": "検知だけでは守れない制約と多層投資",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "flow",
+          "title": "新幹線早期地震検知システムが列車を止める流れ",
+          "items": [
+            {
+              "icon": "bolt",
+              "label": "P波を早期検知",
+              "text": "沿線・海岸・内陸135台と海底地震計が初期微動を観測"
+            },
+            {
+              "icon": "clock",
+              "label": "瞬時に規模推定",
+              "text": "改良式で送電停止判断を平均3.9秒から1.3秒へ短縮"
+            },
+            {
+              "icon": "train",
+              "label": "変電所を送電停止",
+              "text": "架線の電気を切り、走行中の新幹線へ非常ブレーキ作動"
+            },
+            {
+              "icon": "check",
+              "label": "構造物側で補強",
+              "text": "直下型に備え、耐震補強と脱線防止ガードを多層配置"
+            }
+          ],
+          "caption": "検知・推定・送電停止を自動連動させつつ、時間差の小さい地震には構造物側の耐震・脱線対策で備える設計です。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Series-E5-U13_Yamabiko-126.jpg/960px-Series-E5-U13_Yamabiko-126.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Series-E5-U13_Yamabiko-126.jpg",
+            "alt": "東北新幹線の大宮駅へ進入するE5系とE6系併結のやまびこ号",
+            "caption": "東北新幹線を走るE5系・E6系（2022年6月撮影）。",
+            "sourceTitle": "Wikimedia Commons「Series-E5-U13 Yamabiko-126.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "高速走行する東北新幹線では、1秒早く送電を止められるかどうかで停止位置が大きく変わります。海岸・海底地震計と変電所を直結させることで、運転士の判断を待たずに減速を始めます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Shingashi_River_Bridge_of_the_Tohoku_Shinkansen.jpg/960px-Shingashi_River_Bridge_of_the_Tohoku_Shinkansen.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shingashi_River_Bridge_of_the_Tohoku_Shinkansen.jpg",
+            "alt": "東京都北区を走る東北新幹線の新河岸川橋りょうと高架構造",
+            "caption": "東北新幹線・新河岸川橋りょうの構造（2016年2月撮影）。",
+            "sourceTitle": "Wikimedia Commons「Shingashi_River Bridge of the Tohoku Shinkansen.jpg」",
+            "credit": "掬茶 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "早期地震検知というソフト・電力側の対策に加え、橋りょう・高架橋の耐震補強や脱線防止ガードなど構造物側の投資を重ねることで、万一揺れの中で減速しても被害を抑える設計です。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      }
+    }
+  ]
+}
