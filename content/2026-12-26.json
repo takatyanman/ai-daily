@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-26",
+  "articles": [
+    {
+      "id": "2026-12-26-1",
+      "title": "Suicaの「2万円の壁」を超える――新コード決済「teppay」が変える決済と生活ソリューション",
+      "category": "Suica・デジタル",
+      "summary": "2026年10月20日開始のコード決済「teppay（テッペイ）」を解説。モバイルSuica・PASMO内で2万円超の高額決済やアプリ間送金、全国160万か所超のSmart Code対応を実現する狙いと課題を整理します。",
+      "body": "駅ナカの自販機やコンビニでは一瞬で払えるSuicaですが、家電や食事など少し高額な買い物では「残高上限2万円」が壁になってきました。この長年の制約を越える一手として、2026年10月20日にコード決済「teppay（テッペイ）」が始まりました。\n\n大きな特徴は、モバイルSuica・モバイルPASMOのアプリ内に機能が組み込まれている点です。新アプリの追加登録は不要で、Smart Codeマークのある全国160万か所以上で2万円を超える買い物にも使えます。\n\nさらに、モバイルSuicaとモバイルPASMOの垣根を越えた残高の送受信や、teppay残高から交通系ICへのチャージにも対応しました。アプリ内で「teppay JCBプリカ」を発行すれば、ネット通販でも使えます。\n\n加盟店側には、QRコードを置くだけで始められるユーザースキャン方式（MPM方式）を導入しました。2027年3月末申込分まで最大12か月手数料0円とし、専用端末のコストが壁だった中小店舗への広がりを狙います。\n\n2027年3月のSuica 6エリア統合や「みせるモバイル定期券」が移動面の進化だとすれば、teppayは日常の買い物や地域限定バリュー（バリチケ）まで取り込む生活ソリューション側の両輪と言えます。\n\nただし、従来の交通系電子マネー対応店とteppay対応店は一致しない点に注意が必要です。なお、開始後の利用者数・取扱高・加盟店数や還元施策の投資額、収支見通しは参照した公式発表では非公開です。",
+      "publishedAt": "2026-12-26T02:42:00+09:00",
+      "kind": "解説",
+      "sources": [
+        {
+          "title": "JR東日本・パスモ・PASMO協議会「Suica・PASMOのコード決済サービス『teppay』を2026年秋より提供開始」（2025年11月25日）",
+          "url": "https://www.jreast.co.jp/press/2025/20251125_ho01.pdf"
+        },
+        {
+          "title": "JR東日本「Suica利用は2万円というこれまでの当たり前を超えます ～新コード決済サービス『teppay』が2026年10月20日（火）よりスタート～」（2026年10月6日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261006_ho03.pdf"
+        },
+        {
+          "title": "JR東日本「『teppay』のテレビCMとキャンペーンが始まります！」（2026年10月20日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261020_ho01.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「Suica payment on vending machine (50607340823).jpg」（Real Estate Japan / CC BY 2.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Suica_payment_on_vending_machine_(50607340823).jpg"
+        },
+        {
+          "title": "Wikimedia Commons「JRE Shin-Kiba-STA NEWDAYS.jpg」（MaedaAkihiko / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE_Shin-Kiba-STA_NEWDAYS.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "改札や自販機で便利なSuicaが、なぜあえて新しいコード決済「teppay」を始めたのでしょうか。",
+        "takeaways": [
+          "モバイルSuica・PASMO内にコード決済を組み込み、従来の残高上限2万円を超える買い物に対応しました。",
+          "Smart Code160万か所超やMPM方式、アプリ間送金・オンライン決済で日常の決済圏を広げます。",
+          "Suicaの進化は「移動（エリア統合・定期）」と「生活決済（teppay）」の両輪で読むと全体像がつかめます。"
+        ],
+        "action": "SuicaやJRE BANKなどJR東日本のデジタル施策を読むときは、「改札の利便性」と「2万円超の日常決済・加盟店コスト低減」のどちらを広げているのか意識して見てみましょう。",
+        "sections": [
+          {
+            "heading": "「上限2万円」を越えるコード決済の誕生",
+            "start": 0
+          },
+          {
+            "heading": "送金・ネット決済・中小店舗への広がり",
+            "start": 2
+          },
+          {
+            "heading": "移動と生活ソリューションをつなぐ両輪",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来のSuica電子マネーと新コード決済「teppay」の違い",
+          "items": [
+            {
+              "icon": "train",
+              "label": "従来の交通系IC",
+              "text": "残高上限2万円。改札や自販機など少額・高速タッチに強い"
+            },
+            {
+              "icon": "bolt",
+              "label": "teppay（コード）",
+              "text": "2万円超の高額決済やPASMO間送金、ネット決済に対応"
+            },
+            {
+              "icon": "home",
+              "label": "加盟店と地域連携",
+              "text": "MPM方式で導入費を圧縮。地域限定バリュー（バリチケ）も展開"
+            }
+          ],
+          "caption": "交通系ICの速さはそのままに、上限額や送金・中小店舗導入の壁をコード決済側で補う二層構造です。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Suica_payment_on_vending_machine_(50607340823).jpg/960px-Suica_payment_on_vending_machine_(50607340823).jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suica_payment_on_vending_machine_(50607340823).jpg",
+            "alt": "自動販売機の読み取り部にSuicaをタッチして決済する様子",
+            "caption": "自販機でのSuicaタッチ決済の様子（2020年11月撮影）。",
+            "sourceTitle": "Wikimedia Commons「Suica payment on vending machine (50607340823).jpg」",
+            "credit": "Real Estate Japan / Wikimedia Commons（CC BY 2.0）",
+            "commentary": "従来の交通系ICは、自販機や改札での素早い少額決済に強みがある一方、残高上限2万円が制約でした。teppayは同じアプリ内でコード決済を重ねることで、高額消費の取りこぼしを防ぎます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution 2.0 Generic",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/JRE_Shin-Kiba-STA_NEWDAYS.jpg/960px-JRE_Shin-Kiba-STA_NEWDAYS.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_Shin-Kiba-STA_NEWDAYS.jpg",
+            "alt": "JR東日本・新木場駅構内のコンビニエンスストアNewDaysの外観",
+            "caption": "JR東日本・新木場駅構内のNewDays（2023年4月撮影）。",
+            "sourceTitle": "Wikimedia Commons「JRE Shin-Kiba-STA NEWDAYS.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "駅ナカ店舗での日常利用に加え、Smart Code加盟店やQR設置型の地域店舗へ広げることで、駅の外の生活ソリューション領域でもSuica経済圏の接点を増やす狙いがあります。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      }
+    }
+  ]
+}
