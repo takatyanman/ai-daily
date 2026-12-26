@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-27",
+  "articles": [
+    {
+      "id": "2026-12-27-1",
+      "title": "ドローンでシカ・キョンの出没を先読み――JR東日本スタートアップ×skyerの獣害対策",
+      "category": "JR東日本スタートアップ・事業創造",
+      "summary": "2026年12月1日発表の「STARTUP ON DEMAND#7」採択事例を解説。木更津統括センター（現：房総事業本部）の課題を起点に、skyerのドローン×出没予測「KEMONO MAP」で動物衝突を減らす狙いと本導入の壁を整理します。",
+      "body": "地方路線や山間部を走る列車にとって、野生動物との衝突は深刻な輸送障害の原因です。JR東日本の「安全の現状」でも、2025年度は動物との衝撃による輸送障害が増加したと報告されています。\n\nこれまでの対策は、侵入防止ネットの設置や忌避剤の散布、車両からの忌避音吹鳴などが中心でした。しかし、広大な沿線全域を物理的に囲い込むには設置費や保守の手間が大きく、局所的な対応にとどまりやすいのが課題です。\n\nそこでJR東日本スタートアップは、課題先行型マッチング企画「STARTUP ON DEMAND#7」で木更津統括センター（現：房総事業本部）の課題を提示し、2026年12月1日に株式会社skyerの採択を発表しました。\n\n協業で活用を目指すのが、ドローンで野生動物を検出し出没予測まで一貫して行う広域型ソリューション「KEMONO MAP」です。シカやキョンなどが出やすいエリアを先に把握し、衝突を減らす狙いがあります。\n\n同じ課題先行型の鉄道林プロジェクト（STARTUP ON DEMAND#5）が未利用資源の収益化だったのに対し、今回は地震対策などと同じ安全・安定輸送の基盤を守る投資です。現在は実証実験の検討段階にあります。\n\n本導入に向けては、ドローン飛行の運用コストや天候制約、予測データを柵の優先設置や運行対応へどう結びつけるかが関門になります。なお、実証の実施時期・対象線区の詳細・費用・削減目標は公式発表時点で非公開です。",
+      "publishedAt": "2026-12-27T02:12:00+09:00",
+      "kind": "ニュース",
+      "sources": [
+        {
+          "title": "JR東日本スタートアップ「課題先行型マッチング企画『STARTUP ON DEMAND#7』採択企業決定！」（2026年12月1日）",
+          "url": "https://jrestartup.co.jp/news/2026/12/176276/"
+        },
+        {
+          "title": "PR TIMES（JR東日本スタートアップ）「課題先行型マッチング企画『STARTUP ON DEMAND#7』採択企業決定！」（2026年12月1日）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000395.000034286.html"
+        },
+        {
+          "title": "JR東日本「JR東日本の安全の現状」",
+          "url": "https://www.jreast.co.jp/company/csr/safe-cx/safety-status/"
+        },
+        {
+          "title": "JR東日本盛岡支社「鹿等との衝突による輸送障害の発生状況について」（2023年6月28日）",
+          "url": "https://www.jreast.co.jp/press/2023/morioka/20230628_mr02.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「JR East E130 Kururi Line.jpg」（Rsa / CC BY-SA 3.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_E130_Kururi_Line.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「Cervus nippon in Mount Fuji.jpg」（Alpsdake / CC0 1.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Cervus_nippon_in_Mount_Fuji.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "増え続ける野生動物と列車の衝突を、柵や忌避剤だけでなく「ドローン×出没予測」でどう変えようとしているのでしょうか。",
+        "takeaways": [
+          "房総事業本部の現場課題を起点に、skyerのドローン×出没予測「KEMONO MAP」がSTARTUP ON DEMAND#7で採択されました。",
+          "広大な沿線すべてに柵を張る制約に対し、出没エリアを広域で先読みして対策を絞る発想へ広げます。",
+          "現在は実証検討段階であり、飛行運用コストや予測データを現場の運行・設備投資へつなぐ仕組みが本導入の関門です。"
+        ],
+        "action": "鉄道の現場課題×スタートアップ協業を読むときは、「採択・実証・本導入のどの段階か」「予測結果が現場のどの業務（柵の優先設置や運行対応）を変えるのか」を見極めてみましょう。",
+        "sections": [
+          {
+            "heading": "増える動物衝突と従来対策の限界",
+            "start": 0
+          },
+          {
+            "heading": "ドローン×出没予測で広域を先読み",
+            "start": 2
+          },
+          {
+            "heading": "実証検討から本導入への関門",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来の獣害対策と「KEMONO MAP」活用の狙い",
+          "items": [
+            {
+              "icon": "home",
+              "label": "従来の点・線対策",
+              "text": "侵入防止ネット・忌避剤・忌避音。全域網羅はコストが重い"
+            },
+            {
+              "icon": "bolt",
+              "label": "ドローン広域予測",
+              "text": "KEMONO MAPでシカ・キョンの検出から出没予測まで一貫化"
+            },
+            {
+              "icon": "check",
+              "label": "本導入への関門",
+              "text": "飛行コスト・天候制約と、設備投資・運行対応への連動性"
+            }
+          ],
+          "caption": "物理的な柵や忌避剤だけに頼らず、ドローンと予測マップで出没エリアを絞る広域アプローチの実証を検討中です。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/JR_East_E130_Kururi_Line.jpg/960px-JR_East_E130_Kururi_Line.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_E130_Kururi_Line.jpg",
+            "alt": "木更津駅に停車するJR東日本久留里線のキハE130系気動車",
+            "caption": "課題起点となった木更津統括センター（現：房総事業本部）エリアの久留里線車両（2012年10月撮影）。",
+            "sourceTitle": "Wikimedia Commons「JR East E130 Kururi Line.jpg」",
+            "credit": "Rsa / Wikimedia Commons（CC BY-SA 3.0）",
+            "commentary": "今回の募集は木更津統括センター（現：房総事業本部）の現場課題から始まりました。房総エリアではシカに加えキョンとの衝突対策も重要なテーマになっています。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Cervus_nippon_in_Mount_Fuji.jpg/960px-Cervus_nippon_in_Mount_Fuji.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cervus_nippon_in_Mount_Fuji.jpg",
+            "alt": "自然環境の中で姿を見せる野生のニホンジカ",
+            "caption": "日本各地の沿線で列車衝突の原因となる野生のニホンジカ（2024年7月撮影・参考写真）。",
+            "sourceTitle": "Wikimedia Commons「Cervus nippon in Mount Fuji.jpg」",
+            "credit": "Alpsdake / Wikimedia Commons（CC0 1.0）",
+            "commentary": "盛岡支社管内でも2022年度に動物衝突が572件・平均遅延約19分起きるなど、獣害はJR東日本全域の課題です。房総での実証がうまくいけば他エリアへの横展開も視野に入ります。",
+            "usage": "licensed",
+            "licenseTitle": "CC0 1.0 Universal Public Domain Dedication",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        ]
+      }
+    }
+  ]
+}
