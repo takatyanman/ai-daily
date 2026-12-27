@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-28",
+  "articles": [
+    {
+      "id": "2026-12-28-1",
+      "title": "「鉄道の会社」から二軸経営へ――JR東日本『勇翔2034』と2026年4月の目標引き上げ",
+      "category": "JR東日本の基礎知識",
+      "summary": "JR東日本のグループ経営ビジョン『勇翔2034』と2026年4月30日の数値目標更新を解説。2031年度ROE10%以上・営業収益4.3兆円・営業利益7,500億円程度と、生活ソリューション倍増の2年前倒しの狙いを整理します。",
+      "body": "JR東日本と聞くと鉄道のイメージが強いですが、経営の設計図を見ると「モビリティ」と「生活ソリューション」の二軸で稼ぐ姿へ大きく舵を切っています。その羅針盤が、2025年7月発表のグループ経営ビジョン「勇翔2034」です。\n\n長期的な経営目標（KGI）に掲げたのは、2031年度のROE（自己資本当期純利益率）10％以上です。最終年度の2034年度には営業収益5兆円規模を目指し、配当性向も2027年度40％へ向けて段階的に引き上げる方針を示しています。\n\n注目したいのが、2026年4月30日に行われた数値目標の上方修正です。2031年度の営業収益目標を「4兆円超」から「4.3兆円程度」へ、営業利益も「7,000億円程度」から「7,500億円程度」へ引き上げました。\n\nなかでも加速しているのが生活ソリューションです。2024年3月期比で営業収益・営業利益を倍増させる目標時期を、当初の2034年3月期から2032年3月期（2031年度）へ2年前倒ししました。\n\nモビリティ側では2026年3月の運賃改定や自動運転・防災投資で安定したキャッシュ（2031年度EBITDA6,000億円程度）を生み出し、駅ビルや広域品川圏、Suica決済「teppay」などの生活ソリューションで成長を伸ばす構図です。\n\n既存事業の連携だけでなく、M&Aや新規事業創造による非連続な成長も織り込んでいます。なお、M&Aの具体的な対象・投資枠や2034年度5兆円時点のセグメント別利益配分の詳細は、参照した公開資料では非公開です。",
+      "publishedAt": "2026-12-28T02:42:00+09:00",
+      "kind": "解説",
+      "sources": [
+        {
+          "title": "JR東日本「グループ経営ビジョン『勇翔 2034』数値目標等の更新について」（2026年4月30日）",
+          "url": "https://www.jreast.co.jp/press/2026/20260430_ho02.pdf"
+        },
+        {
+          "title": "JR東日本「グループ経営ビジョン『勇翔 2034』による新しい時代が始動します」（2025年7月1日）",
+          "url": "https://www.jreast.co.jp/press/2025/20250701_ho03.pdf"
+        },
+        {
+          "title": "JR東日本「グループ経営ビジョン『勇翔2034』解説付資料」",
+          "url": "https://www.jreast.co.jp/company/guide/pdf/to_the_next_stage_2034_guide.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「Tokyo Station Marunouchi building.jpg」（Tokumeigakarinoaoshima / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Station_Marunouchi_building.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「JRE Ebisu-STA atre.jpg」（MaedaAkihiko / CC0 1.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE_Ebisu-STA_atre.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "JR東日本はなぜ「勇翔2034」でROE10％以上を掲げ、2026年4月に生活ソリューションの倍増目標を2年前倒ししたのでしょうか。",
+        "takeaways": [
+          "勇翔2034は2031年度ROE10％以上をKGIに据え、2034年度の営業収益5兆円規模を目指す二軸経営の設計図です。",
+          "2026年4月の更新で2031年度営業収益を4.3兆円・営業利益を7,500億円程度へ引き上げ、生活ソリューション倍増を2年前倒ししました。",
+          "日々のニュースを読むときは「モビリティの安定基盤」と「生活ソリューションの成長軸」のどちらを伸ばす施策か見ると全体像がつながります。"
+        ],
+        "action": "JR東日本の決算や新事業の発表を読むときは、単発の話題として追うだけでなく「勇翔2034の2031年度目標（ROE10％・営業利益7,500億円）のどこに効く動きか」と結びつけてみましょう。",
+        "sections": [
+          {
+            "heading": "ROE10％以上を掲げる「勇翔2034」の骨格",
+            "start": 0
+          },
+          {
+            "heading": "2026年4月の上方修正と2年前倒し",
+            "start": 2
+          },
+          {
+            "heading": "モビリティと生活ソリューションの役割分担",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "「勇翔2034」2031年度目標（2026年4月更新後）",
+          "items": [
+            {
+              "icon": "document",
+              "label": "全社KGI・規模",
+              "text": "ROE10％以上。営業収益4.3兆円・営業利益7,500億円程度"
+            },
+            {
+              "icon": "train",
+              "label": "モビリティ軸",
+              "text": "安全・運賃・DXで安定基盤を固めEBITDA6,000億円程度"
+            },
+            {
+              "icon": "home",
+              "label": "生活ソリューション",
+              "text": "2024年3月期比の収益・利益倍増を2031年度へ2年前倒し"
+            }
+          ],
+          "caption": "2025年7月公表の目標を2026年4月に引き上げ、鉄道の安定キャッシュと生活ソリューションの成長を両輪で進める構図です。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Tokyo_Station_Marunouchi_building.jpg/960px-Tokyo_Station_Marunouchi_building.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokyo_Station_Marunouchi_building.jpg",
+            "alt": "JR東日本の中核ターミナルである東京駅丸の内駅舎の外観",
+            "caption": "JR東日本のモビリティ事業の中核を担う東京駅丸の内駅舎（2018年11月撮影）。",
+            "sourceTitle": "Wikimedia Commons「Tokyo Station Marunouchi building.jpg」",
+            "credit": "Tokumeigakarinoaoshima / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "新幹線と首都圏在来線が集まるモビリティ事業は、グループ全体のEBITDA1.2兆円目標のうち約半分（6,000億円程度）を担う安定収益の土台です。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/JRE_Ebisu-STA_atre.jpg/960px-JRE_Ebisu-STA_atre.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_Ebisu-STA_atre.jpg",
+            "alt": "JR東日本・恵比寿駅西口の駅ビル「アトレ恵比寿」の外観",
+            "caption": "生活ソリューション事業を象徴する駅ビル「アトレ恵比寿」（2025年7月撮影）。",
+            "sourceTitle": "Wikimedia Commons「JRE Ebisu-STA atre.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC0 1.0）",
+            "commentary": "駅ビル・商業施設・不動産・Suicaデータ活用などの生活ソリューションは、2026年4月の見直しで収益・利益倍増の達成時期が2年前倒しされた成長の主役です。",
+            "usage": "licensed",
+            "licenseTitle": "CC0 1.0 Universal Public Domain Dedication",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        ]
+      }
+    }
+  ]
+}
