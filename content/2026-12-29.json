@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-29",
+  "articles": [
+    {
+      "id": "2026-12-29-1",
+      "title": "なぜ磁気きっぷを終了するのか――2027年近距離券から2031年JR6社統一へ進む「QRきっぷ」",
+      "category": "Suica・デジタル",
+      "summary": "2026年11月30日のJRグループ6社発表とJR東日本の近距離QRきっぷ（2027年3月13日開始）を解説。磁気機構の保守負担・環境負荷・故障頻度を減らし、2031年春を目途にマルス券までQR化する狙いを整理します。",
+      "body": "自動改札機にきっぷを「入れる」風景が、数年以内に大きく変わります。JR東日本は2027年3月13日始発から近距離の磁気きっぷを「QRきっぷ」へ切り替え、さらにJR6社は2031年春を目途に窓口や指定席券売機のマルス券もQR化すると2026年11月30日に発表しました。\n\n最大の理由は、駅の自動改札機や自動券売機の保守負担です。磁気きっぷを内部で高速搬送して読み取る機構は部品点数が多く複雑で、中長期的に現行の磁気方式のまま維持し続けることが重荷になっていました。\n\n環境面の課題もあります。従来の磁気きっぷ用紙には金属が含まれるため、リサイクル時に磁気層の分離・廃棄が必要でした。QRきっぷなら金属を含まないリサイクルしやすい用紙へ切り替えられます。\n\n利用者にとっても変化は小さくありません。投入式からリーダーへ「かざす」方式になることで改札機の故障や詰まりが減るうえ、マルス券では多くのケースで乗車券と特急券が1枚のQRきっぷにまとまる予定です。\n\n昨日の「勇翔2034」で見た駅オペレーションコスト圧縮や、Suica6エリア統合・みせるモバイル定期券と同じく、駅ハードの維持費を下げつつ利便性を高める構造改革の一環と言えます。\n\nマルス券の移行完了により、原則としてJR6社の磁気乗車券類の取扱いは終了します。なお、マルスQRきっぷの対象券種や利用方法の詳細、JR6社のシステム移行投資額・保守費削減額は参照した発表時点で非公開・今後発表予定です。",
+      "publishedAt": "2026-12-29T02:10:00+09:00",
+      "kind": "ニュース",
+      "sources": [
+        {
+          "title": "JRグループ「JRの窓口等で発売する磁気きっぷをQRきっぷに置き換えます！」（2026年11月30日・JR東日本掲載）",
+          "url": "https://www.jreast.co.jp/press/2026/20261130_ho02.pdf"
+        },
+        {
+          "title": "JR東日本ほか「鉄道事業者7社 QR乗車券のサービス開始について」（2026年10月13日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261013_ho01.pdf"
+        },
+        {
+          "title": "JR東日本「JR東日本のSuica利用可能エリアを1つに統合します」（2026年12月11日）",
+          "url": "https://www.jreast.co.jp/press/2026/20261211_ho01.pdf"
+        },
+        {
+          "title": "Wikimedia Commons「JR East Kashimada Station Ticket Counter in Kawasaki City Saiwai Ward, Kanagawa Pref 20240203.jpg」（Mister0124 / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_Kashimada_Station_Ticket_Counter_in_Kawasaki_City_Saiwai_Ward,_Kanagawa_Pref_20240203.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「QR Code Ticket Gate at Hanaten Station.jpg」（Mr.ちゅらさん / CC BY 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:QR_Code_Ticket_Gate_at_Hanaten_Station.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "半世紀近く親しまれてきた磁気きっぷを、なぜJR6社そろって2031年春を目途に「QRきっぷ」へ置き換えるのでしょうか。",
+        "takeaways": [
+          "JR東日本は2027年3月に近距離券、JR6社は2031年春を目途に窓口・指定席券売機のマルス券をQRきっぷへ置き換えます。",
+          "複雑な磁気搬送機構の保守負担軽減、金属を含む用紙のリサイクル改善、かざす方式による故障低減の3点が狙いです。",
+          "駅のデジタル化は「スマホ完結（Suica・Qチケ）」と「紙きっぷの脱磁気（QR）」の2段構えで駅ハード費を圧縮します。"
+        ],
+        "action": "駅や改札の更新ニュースを読むときは、利用者目線の使いやすさだけでなく「磁気機構の保守費・用紙リサイクル・券種集約（乗車券＋特急券の1枚化）」の3点に注目してみましょう。",
+        "sections": [
+          {
+            "heading": "2027年近距離券から2031年JR6社統一へ",
+            "start": 0
+          },
+          {
+            "heading": "保守負担・環境・故障低減の3つの理由",
+            "start": 2
+          },
+          {
+            "heading": "駅コスト構造改革としての意味と今後の焦点",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来の「磁気きっぷ」と新「QRきっぷ」の違い",
+          "items": [
+            {
+              "icon": "document",
+              "label": "改札・機械構造",
+              "text": "投入・磁気搬送から「かざす」方式へ。故障頻度と保守費を低減"
+            },
+            {
+              "icon": "check",
+              "label": "用紙と環境負荷",
+              "text": "金属を含む磁気層の分離が不要になり、リサイクル性が向上"
+            },
+            {
+              "icon": "clock",
+              "label": "移行スケジュール",
+              "text": "JR東日本の近距離券は2027年3月、JR6社マルス券は2031年春目途"
+            }
+          ],
+          "caption": "交通系ICやチケットレスを軸にしつつ、紙のきっぷも脱磁気・QR化することで駅設備の持続性を高める設計です。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/JR_East_Kashimada_Station_Ticket_Counter_in_Kawasaki_City_Saiwai_Ward,_Kanagawa_Pref_20240203.jpg/960px-JR_East_Kashimada_Station_Ticket_Counter_in_Kawasaki_City_Saiwai_Ward,_Kanagawa_Pref_20240203.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_Kashimada_Station_Ticket_Counter_in_Kawasaki_City_Saiwai_Ward,_Kanagawa_Pref_20240203.jpg",
+            "alt": "JR東日本・鹿島田駅のみどりの窓口と多機能券売機・指定席券売機の様子",
+            "caption": "JR東日本・鹿島田駅のみどりの窓口と指定席券売機・多機能券売機（2024年2月撮影）。",
+            "sourceTitle": "Wikimedia Commons「JR East Kashimada Station Ticket Counter in Kawasaki City Saiwai Ward, Kanagawa Pref 20240203.jpg」",
+            "credit": "Mister0124 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "駅には近距離用の自動券売機とマルス連動の指定席券売機・窓口が並びます。2027年3月にまず近距離券、2031年春目途にマルス券へと2段階でQR化が進みます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/QR_Code_Ticket_Gate_at_Hanaten_Station.jpg/960px-QR_Code_Ticket_Gate_at_Hanaten_Station.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:QR_Code_Ticket_Gate_at_Hanaten_Station.jpg",
+            "alt": "QRコード読み取り部を備えた自動改札機の参考写真（JR西日本・放出駅）",
+            "caption": "QRコード読み取り部を備えた自動改札機の例（JR西日本・放出駅、2026年12月撮影）。",
+            "sourceTitle": "Wikimedia Commons「QR Code Ticket Gate at Hanaten Station.jpg」",
+            "credit": "Mr.ちゅらさん / Wikimedia Commons（CC BY 4.0）",
+            "commentary": "きっぷを差し込まずリーダーにかざす方式になると、紙詰まりや磁気ヘッド摩耗といった機械故障が減り、駅設備のメンテナンス性が大きく向上します。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      }
+    }
+  ]
+}
