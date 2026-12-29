@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-30",
+  "articles": [
+    {
+      "id": "2026-12-30-1",
+      "title": "横浜駅を「迷わせない・回遊を生む駅」へ――JR東日本スタートアップ×Ashiraseの屋内空間案内",
+      "category": "JR東日本スタートアップ・事業創造",
+      "summary": "第14回JR東日本スタートアッププログラムDEMODAYでオーディエンス賞を受賞したAshiraseと横浜事業本部の共創を解説。ビーコン不要の屋内空間データ基盤「IndoorFlow」が、駅の案内業務削減と商業回遊を両立させる構造を整理します。",
+      "body": "初めて訪れる巨大ターミナル駅で、改札を出た途端に方向を見失った経験はありませんか。2026年12月9日の「第14回JR東日本スタートアッププログラムDEMODAY」でオーディエンス賞を受賞したAshiraseは、横浜事業本部と組み、横浜駅で「誰もが迷わず安心して移動できる」空間案内に挑みます。\n\n2026春プログラムは173件の応募から8件が採択され、Ashiraseは地球共創（SDGs）枠で選ばれました。靴装着型ナビ「あしらせ」で視覚障害者の歩行を支えてきたHonda発スタートアップが、その測位設計を駅構内と駅ビル商業施設をまたぐ案内へ広げています。\n\n駅や地下街ではGPSが届かず、従来の屋内測位はビーコン等の機器設置工事と保守負担が導入の壁でした。Ashiraseの屋内空間データ基盤「IndoorFlow」は、スマホのカメラで周囲を読み取る独自VPS技術を使い、専用機器なしで現在地を把握できます。\n\n利用者は無料アプリで、視覚障害者向けの音声・振動、車いす向けの段差回避ルート、訪日外国人向けの6言語案内を使い分けられます。すでに高輪ゲートウェイ駅〜NEWoMan TAKANAWAやJR東京駅のSTATION WORK等で実証を重ね、実績を積んできました。\n\n注目したいのは、利用者無料の仕組みをどう継続収益につなげるかです。施設・鉄道事業者側には、改札での案内業務削減・混雑分散という効率化と、エキナカ・駅ビルへの回遊性向上という売上貢献の両輪があり、「勇翔2034」の二軸経営ともかみ合います。\n\n昨日のQRきっぷが駅ハードの保守費を下げる改革なら、空間案内のデジタル化は駅スタッフの案内負荷を下げつつ商業価値を高める挑戦です。なお、横浜駅での具体的な実証期間・対象エリア、案内削減や回遊性の定量効果、導入費用・収益条件は参照した発表時点で非公開です。",
+      "publishedAt": "2026-12-30T02:10:00+09:00",
+      "kind": "ニュース",
+      "sources": [
+        {
+          "title": "JR東日本スタートアップ「『第14回JR東日本スタートアッププログラムDEMODAY』を開催！」（2026年12月10日）",
+          "url": "https://jrestartup.co.jp/news/2026/12/177344/"
+        },
+        {
+          "title": "JR東日本スタートアップ「JR東日本スタートアッププログラム2026春の採択企業について」（2026年11月25日）",
+          "url": "https://jrestartup.co.jp/news/2026/11/170816/"
+        },
+        {
+          "title": "Ashirase・ルミネ・JR東日本「TAKANAWA GATEWAY CITYでの『視覚障害者向け移動サポート』実証実験」（2026年2月12日）",
+          "url": "https://www.jreast.co.jp/press/2025/20260212_ho03.pdf"
+        },
+        {
+          "title": "株式会社Ashirase「屋内空間データ基盤『IndoorFlow』アプリを一般公開」（2026年10月2日・PR TIMES）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000044.000080967.html"
+        },
+        {
+          "title": "Wikimedia Commons「JR Yokohama Station Central North Gates.jpg」（Mister0124 / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_Yokohama_Station_Central_North_Gates.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「NEWoMan Takanawa 01.jpg」（番記者 / CC0 1.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:NEWoMan_Takanawa_01.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "視覚障害者向けの歩行支援から生まれた技術が、なぜ巨大ターミナル横浜駅の「案内業務削減」と「商業回遊」を同時に解く鍵になるのでしょうか。",
+        "takeaways": [
+          "Ashiraseは第14回DEMODAYでオーディエンス賞を受賞し、横浜事業本部と横浜駅でのユニバーサル空間案内に挑みます。",
+          "屋内空間データ基盤「IndoorFlow」はスマホカメラによるVPS測位で、ビーコン工事なしに駅と商業施設を横断案内します。",
+          "利用者無料でも、駅側の案内負荷削減・混雑分散と商業施設の回遊性向上という二軸の価値が継続導入の土台になります。"
+        ],
+        "action": "駅DXのスタートアップ協業を見るときは、利用者側の便利さだけでなく「設備工事なしの導入障壁の低さ」「駅運営コスト削減」「商業回遊の売上貢献」の3点が揃うか確かめてみましょう。",
+        "sections": [
+          {
+            "heading": "横浜駅が舞台の第14回DEMODAY受賞共創",
+            "start": 0
+          },
+          {
+            "heading": "ビーコン工事なしで屋内をつなぐ仕組み",
+            "start": 2
+          },
+          {
+            "heading": "無料アプリを成り立たせる二軸の継続モデル",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来の屋内案内と「IndoorFlow」空間案内の違い",
+          "items": [
+            {
+              "icon": "bolt",
+              "label": "導入・保守",
+              "text": "ビーコン工事・保守が不要。空間スキャンで広域展開しやすい"
+            },
+            {
+              "icon": "run",
+              "label": "利用者体験",
+              "text": "音声・振動、段差回避、6言語で駅と商業施設の境界を横断"
+            },
+            {
+              "icon": "home",
+              "label": "事業者価値",
+              "text": "改札の案内負荷削減・混雑分散とエキナカ回遊性向上を両立"
+            }
+          ],
+          "caption": "福祉・ユニバーサル対応の精度を起点に、鉄道運営の効率化と商業価値の向上を同時に狙う設計です。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/JR_Yokohama_Station_Central_North_Gates.jpg/960px-JR_Yokohama_Station_Central_North_Gates.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_Yokohama_Station_Central_North_Gates.jpg",
+            "alt": "JR横浜駅の中央北改札の様子",
+            "caption": "JR横浜駅の中央北改札（2019年6月撮影）。複数路線と駅ビルが複雑に接続する巨大ターミナルです。",
+            "sourceTitle": "Wikimedia Commons「JR Yokohama Station Central North Gates.jpg」",
+            "credit": "Mister0124 / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "複数路線と商業施設が重なる巨大ターミナルでは、改札内外の案内業務と混雑が集中します。駅と商業の境界をまたいで迷いを減らすのが今回の狙いです。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/NEWoMan_Takanawa_01.jpg/960px-NEWoMan_Takanawa_01.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:NEWoMan_Takanawa_01.jpg",
+            "alt": "TAKANAWA GATEWAY CITYに出店するNEWoMan TAKANAWAの外観",
+            "caption": "TAKANAWA GATEWAY CITYのNEWoMan TAKANAWA（2025年3月撮影）。先行実証の舞台となった商業施設です。",
+            "sourceTitle": "Wikimedia Commons「NEWoMan Takanawa 01.jpg」",
+            "credit": "番記者 / Wikimedia Commons（CC0 1.0）",
+            "commentary": "高輪ゲートウェイ駅直結のNEWoMan TAKANAWAでも実証が行われました。駅改札から商業施設まで一つの案内でつなぐと、寄り道や回遊が生まれやすくなります。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons CC0 1.0 Universal Public Domain Dedication",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        ]
+      }
+    }
+  ]
+}
