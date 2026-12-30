@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-31",
+  "articles": [
+    {
+      "id": "2026-12-31-1",
+      "title": "「走らせながら線路を診る」――JR東日本のスマートメンテナンス（CBM）と状態基準保全",
+      "category": "JR東日本の基礎知識",
+      "summary": "JR東日本が進める時間基準保全（TBM）から状態基準保全（CBM）への転換を解説。管内約70%に広がった営業列車の線路モニタリングや2026年4月実装の「Viz-Rail」新機能、新幹線モニタリング車の仕組みを整理します。",
+      "body": "毎日乗る通勤電車が、お客さまを運びながら同時に「線路の健康診断」までこなしているのをご存じでしょうか。JR東日本は、決まった周期で点検・交換する従来の時間基準保全（TBM）から、設備の状態データに応じて最適な時期に補修する状態基準保全（CBM）へ大きく舵を切っています。\n\n背景にあるのは深刻な人手不足です。JR東日本とJR西日本の2025年3月発表によると、日本の生産年齢人口は1995年をピークに2050年には約40%減少する見込みで、鉄道会社や施工会社が従来通りの人手頼みの夜間点検を続けることは難しくなっています。\n\nそこで在来線では、2018年度から営業列車の床下に「線路設備モニタリング装置」を搭載し、いまや管内全体の約70%の線区で線路のゆがみデータを毎日取得できるようになりました。従来の検測車「East-i」による年4回の計測と比べ、変化を捉える頻度が劇的に上がっています。\n\n2026年4月には、社内開発チーム「DICe」と保線技術者が分析基盤「Viz-Rail」に新機能「HARIBOU（張防）」を実装しました。最大300日分のゆがみデータを毎日自動分析し、夏の高温時に起きるレール張り出しの予兆を抽出して、現地調査の優先度を定量的に判断します。\n\n新幹線でも2024年12月から、2種類のモニタリング車「SMART-Green」「SMART-Red」（測定速度70km/h・計5台で全線をカバー）と業務システム「S-RAMos+®」が本格始動しました。さらに2025年2月にはJR西日本と覚書を結び、電気設備のCBMや工事の機械化で連携しています。\n\n一昨日のQRきっぷや昨日のAshiraseが駅のコスト構造を変える挑戦なら、CBMは鉄道の土台である保守の省力化と安全向上を両立させる投資です。なお、CBM転換による全社の保守費削減額や投資総額の定量値は、参照した公式発表時点で非公開です。",
+      "publishedAt": "2026-12-31T02:45:00+09:00",
+      "kind": "解説",
+      "sources": [
+        {
+          "title": "JR東日本「線路メンテナンス用分析プラットフォーム『Viz-Rail』の新機能の実装」（2026年4月8日）",
+          "url": "https://www.jreast.co.jp/press/2026/20260408_ho03.pdf"
+        },
+        {
+          "title": "JR東日本・日本線路技術「新幹線における『スマートメンテナンス』が本格始動します」（2024年11月22日）",
+          "url": "https://www.jreast.co.jp/press/2024/20241122_ho01.pdf"
+        },
+        {
+          "title": "JR東日本・JR西日本「電気設備のスマートメンテナンスの実現や工事業務の機械化・DXに取り組みます」（2025年3月18日）",
+          "url": "https://www.jreast.co.jp/press/2024/20250318_ho04.pdf"
+        },
+        {
+          "title": "JR東日本 R&D「地上設備、車両機器モニタリング（CBM）」",
+          "url": "https://www.jreast.co.jp/company/innovation/r-and-d/case_study/ict/cbm/"
+        },
+        {
+          "title": "Wikimedia Commons「JRE E235 series Yamanote Line train.jpg」（yagi-s / CC BY 2.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE_E235_series_Yamanote_Line_train.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「Shinkansen E926 East-i.jpg」（Sui-setz / CC BY-SA 3.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:Shinkansen_E926_East-i.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "人口減少で現場の担い手が減るなか、JR東日本はどうやって安全水準を落とさず線路や設備を守り続けようとしているのでしょうか。",
+        "takeaways": [
+          "JR東日本は決まった周期で直すTBMから、設備データをもとに最適時期に直すCBM（状態基準保全）へ転換しています。",
+          "営業列車の線路モニタリングは管内約70%に広がり、2026年4月実装の「HARIBOU」が300日分のデータからレール張り出し予兆を自動抽出します。",
+          "新幹線モニタリング車5台体制やJR西日本との連携も含め、安全向上と保守省力化を両立させる投資が進んでいます。"
+        ],
+        "action": "鉄道のDXや安全投資のニュースを読むときは、「年数回の定期点検（TBM）をどれだけ毎日の状態監視（CBM）へ置き換え、人の現地確認を優先箇所へ絞れるか」の視点で見てみましょう。",
+        "sections": [
+          {
+            "heading": "TBMからCBMへ――保守転換を迫る人手不足",
+            "start": 0
+          },
+          {
+            "heading": "管内約70%の毎日監視と「Viz-Rail」の予兆検知",
+            "start": 2
+          },
+          {
+            "heading": "新幹線モニタリング車とJR西日本連携の意味",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "従来の「時間基準保全（TBM）」と「状態基準保全（CBM）」の違い",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "データ取得頻度",
+              "text": "検測車の年4回計測から、営業列車による毎日の状態監視へ"
+            },
+            {
+              "icon": "bolt",
+              "label": "予兆の抽出",
+              "text": "人の基準抽出・目視から、最大300日分データの自動分析へ"
+            },
+            {
+              "icon": "check",
+              "label": "補修と安全",
+              "text": "優先度を定量判断し、省力化と予防保全の精度向上を両立"
+            }
+          ],
+          "caption": "営業列車・専用モニタリング車・分析基盤を組み合わせ、限られた人員で安全水準を高める仕組みです。"
+        },
+        "figures": [
+          {
+            "after": 2,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/JRE_E235_series_Yamanote_Line_train.jpg/960px-JRE_E235_series_Yamanote_Line_train.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_E235_series_Yamanote_Line_train.jpg",
+            "alt": "山手線を走行するJR東日本の営業列車E235系電車",
+            "caption": "山手線の営業列車E235系（2017年6月撮影）。日常の営業運転がそのまま線路監視の舞台になります。",
+            "sourceTitle": "Wikimedia Commons「JRE E235 series Yamanote Line train.jpg」",
+            "credit": "yagi-s / Wikimedia Commons（CC BY 2.0）",
+            "commentary": "専用の検測車を走らせるだけでなく、日常の営業列車の床下にモニタリング装置を積むことで、管内約70%の線区で毎日データを集められるようになりました。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution 2.0 Generic",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          },
+          {
+            "after": 4,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Shinkansen_E926_East-i.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shinkansen_E926_East-i.jpg",
+            "alt": "大宮駅に停車するJR東日本E926形新幹線電気軌道総合試験車「East-i」",
+            "caption": "新幹線電気軌道総合試験車E926形「East-i」（2008年5月撮影・大宮駅）。定期検測を担ってきた専用車両です。",
+            "sourceTitle": "Wikimedia Commons「Shinkansen E926 East-i.jpg」",
+            "credit": "Sui-setz / Wikimedia Commons（CC BY-SA 3.0）",
+            "commentary": "従来の専用検測車による定期検測に加え、新幹線でもモニタリング車5台と「S-RAMos+®」による高頻度データ活用へ進化しています。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        ]
+      }
+    }
+  ]
+}
