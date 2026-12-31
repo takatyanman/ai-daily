@@ -1,0 +1,109 @@
+{
+  "date": "2027-01-01",
+  "articles": [
+    {
+      "id": "2027-01-01-1",
+      "title": "社内炭素価格3倍と水素電車・バーチャルPPA――JR東日本の「ゼロカーボン2050」加速戦略",
+      "category": "脱炭素・エネルギー",
+      "summary": "2026年7月・8月のJR東日本公式発表から「ゼロカーボン・チャレンジ2050」の加速策を解説。HYBARIの2027年度末営業運転、川崎発電所の水素1%調達宣言、排出量の約12%に相当するバーチャルPPA、社内炭素価格の15,000円引き上げを整理します。",
+      "body": "鉄道はもともと環境負荷の低い移動手段ですが、2050年度のCO₂排出量「実質ゼロ」（2030年度に2013年度比50%削減）にはさらなる一手が必要です。JR東日本は2026年7月14日、水素の利活用と社内炭素価格の大幅引き上げを柱に脱炭素を加速すると発表しました。\n\nモビリティ分野では、2022年3月から実証を重ねてきた水素ハイブリッド電車「HYBARI（FV-E991系）」を営業車両へ改造し、2027年度末を目途に鶴見線・南武線（尻手〜浜川崎間）で日本初の営業運転を始めます。1回の充填（35MPa）で約70km走れる設計です。\n\nさらに世界初の70MPa高圧水素でディーゼル車並みの航続距離と連続勾配対応を目指す次世代水素電車も開発に着手し、2030年度末目途の投入を目指します。発電側でも自営火力の川崎発電所で「水素1%調達宣言」に参画し、小型専焼機導入による2030年度の水素発電開始を狙います。\n\n電源調達では2026年8月5日、大阪ガス等を通じた広畑バイオマス発電所（兵庫県姫路市・7.5万kW）とのバーチャルPPAを発表しました。電気は既存契約のまま年間約5.3億kWh分の環境価値だけを買う仕組みで、年間約22万t（JR東日本排出量の約12%）のCO₂削減に相当します。\n\n経営面で注目したいのが、社内炭素価格（ICP）を2022年度の5,000円/t-CO₂から約3倍の15,000円/t-CO₂へ引き上げた点です。非化石証書価格の上昇動向を踏まえてCO₂の社内コストを重く見積もることで、LED化や高効率空調などの省エネ投資が通りやすくなります。\n\n昨日のCBMが保守の持続性を高める投資なら、今回の水素・バーチャルPPA・ICP引き上げはエネルギーの持続性を高める投資です。なお、HYBARIの営業運転詳細や改造・次世代車開発費、川崎発電所の水素転換投資額、バーチャルPPAの契約単価・期間は参照した発表時点で非公開です。",
+      "publishedAt": "2027-01-01T02:20:00+09:00",
+      "kind": "ニュース",
+      "sources": [
+        {
+          "title": "JR東日本「ゼロカーボンの取組みをさらに加速させます ～水素を利活用したLXの取組みの推進～」（2026年7月14日）",
+          "url": "https://www.jreast.co.jp/press/2026/20260714_ho02.pdf"
+        },
+        {
+          "title": "JR東日本・大阪ガス・Daigasエナジー・広畑バイオマス発電「広畑バイオマス発電所がJR東日本へバーチャルPPAにより環境価値を提供」（2026年8月5日）",
+          "url": "https://www.jreast.co.jp/press/2026/20260805_ho01.pdf"
+        },
+        {
+          "title": "JR東日本「ゼロカーボン・チャレンジ2050達成への取組み」",
+          "url": "https://www.jreast.co.jp/company/csr/environment/carbon-neutral/zero-carbon-challenge/action/"
+        },
+        {
+          "title": "Wikimedia Commons「JRE Series FV-E991-1.jpg」（MaedaAkihiko / CC0 1.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE_Series_FV-E991-1.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「JR East Kawasaki thermal power plant 20101110.jpg」（多摩に暇人 / CC BY 3.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_Kawasaki_thermal_power_plant_20101110.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "鉄道の脱炭素は新型車両の省エネだけで足りるのでしょうか。JR東日本が2026年夏に打ち出した水素・バーチャルPPA・社内炭素価格3倍の狙いを読み解きます。",
+        "takeaways": [
+          "水素ハイブリッド電車「HYBARI」を2027年度末目途で営業運転し、70MPa次世代車の開発も2030年度末目途で進めます。",
+          "川崎発電所の水素1%調達宣言に加え、広畑バイオマス発電所とのバーチャルPPAで自社排出量の約12%相当（年約22万t）を削減します。",
+          "社内炭素価格を5,000円から15,000円/t-CO₂へ約3倍に引き上げ、省エネ・脱炭素投資の判断基準を強化しています。"
+        ],
+        "action": "企業の脱炭素ニュースを読むときは、スローガンだけでなく「使う側（車両）」「つくる・買う側（自営発電・PPA）」「社内投資ルール（炭素価格）」の3層が連動しているか確認してみましょう。",
+        "sections": [
+          {
+            "heading": "水素電車「HYBARI」営業運転と次世代車開発",
+            "start": 0
+          },
+          {
+            "heading": "川崎発電所の水素転換とバーチャルPPA",
+            "start": 2
+          },
+          {
+            "heading": "社内炭素価格3倍が示す投資判断の転換",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "compare",
+          "title": "JR東日本の脱炭素を加速する「3つの柱」（2026年夏発表）",
+          "items": [
+            {
+              "icon": "train",
+              "label": "使う（車両）",
+              "text": "HYBARIを2027年度末に営業運転、70MPa次世代車を開発"
+            },
+            {
+              "icon": "bolt",
+              "label": "つくる・買う",
+              "text": "川崎発電所の水素1%宣言＋バーチャルPPAで年約22万t削減"
+            },
+            {
+              "icon": "check",
+              "label": "投資ルール",
+              "text": "社内炭素価格を15,000円/t-CO₂（約3倍）へ引き上げ"
+            }
+          ],
+          "caption": "車両・電源・社内評価基準の3層を同時に動かすことで、2030年度50%削減と2050年度実質ゼロへ近づける設計です。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/JRE_Series_FV-E991-1.jpg/960px-JRE_Series_FV-E991-1.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_Series_FV-E991-1.jpg",
+            "alt": "鶴見線を試運転走行するJR東日本の水素ハイブリッド電車FV-E991系「HYBARI」",
+            "caption": "鶴見線を試運転走行するFV-E991系「HYBARI」（2024年2月撮影）。2027年度末目途で営業運転へ移行予定です。",
+            "sourceTitle": "Wikimedia Commons「JRE Series FV-E991-1.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC0 1.0）",
+            "commentary": "架線から電気を取らず燃料電池と蓄電池で走るため、非電化線区のディーゼル車置き換えの切り札として、まずは鶴見線・南武線支線で営業運転の実績を積みます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons CC0 1.0 Universal Public Domain Dedication",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/JR_East_Kawasaki_thermal_power_plant_20101110.jpg/960px-JR_East_Kawasaki_thermal_power_plant_20101110.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_Kawasaki_thermal_power_plant_20101110.jpg",
+            "alt": "神奈川県川崎市にあるJR東日本の自営火力発電所・川崎発電所",
+            "caption": "JR東日本の自営火力発電所・川崎発電所（2010年11月撮影）。天然ガス主体への転換に続き水素発電へ挑みます。",
+            "sourceTitle": "Wikimedia Commons「JR East Kawasaki thermal power plant 20101110.jpg」",
+            "credit": "多摩に暇人 / Wikimedia Commons（CC BY 3.0）",
+            "commentary": "自営の火力発電所を持つJR東日本にとって、発電側の燃料転換（水素1%調達宣言）と遠隔地再エネの環境価値調達（バーチャルPPA）の両輪が脱炭素の要になります。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution 3.0 Unported",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+          }
+        ]
+      }
+    }
+  ]
+}
