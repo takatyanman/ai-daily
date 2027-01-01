@@ -1,0 +1,105 @@
+{
+  "date": "2027-01-02",
+  "articles": [
+    {
+      "id": "2027-01-02-1",
+      "title": "脳科学で夜勤の仮眠を変える――JR東日本スタートアップが「VIE」へ出資した理由",
+      "category": "JR東日本スタートアップ・事業創造",
+      "summary": "2026年12月11日発表のJR東日本スタートアップによる脳科学スタートアップ「VIE」への出資を解説。夜勤社員の仮眠をサポートする共同開発デバイス「Neuro Sleeper」の実証・論文成果と、他業種展開の狙いを整理します。",
+      "body": "終電後から始発までの深夜帯も、駅や列車、建設・保守の現場は止まりません。交代制や夜勤を支える社員にとって、限られた仮眠時間でどう疲れを取り、すっきり目覚めるかは、安全運行に直結する切実な課題です。\n\nJR東日本スタートアップは2026年12月11日、脳科学スタートアップのVIE（神奈川県鎌倉市）への出資を発表しました。これまで個人の自己管理に頼りがちだった睡眠と疲労のケアを、科学の力で支える挑戦です。\n\n背景には経営目標との強い結びつきがあります。「勇翔2034」でヒトを起点とした価値創造を掲げ、「JR東日本グループ健康ビジョン2029」では健康問題による生産性低下（プレゼンティーイズム）を15%以下に抑える目標を置いています。\n\n出資に先立ち、東京建設プロジェクトマネジメントオフィスと横浜事業本部の夜勤社員を対象に、共同開発の仮眠デバイス「Neuro Sleeper」を実証しました。遮光アイマスクと脳に作用する音楽「ニューロミュージック®」で入眠を促し、起床時は光と音楽で目覚めを助けます。\n\n実証では仮眠の質が向上し、起床後の注意力テストの反応速度維持や、夜勤終了時の注意の途切れ抑制が統計的に確認され、国際学術誌『Clocks & Sleep』にも掲載されました。科学的な裏づけを得たうえで出資へ進んだ点が特徴です。\n\n今後は駅や建設現場での本格活用に加え、運輸・物流、製造、医療・福祉、警備など他業界のエッセンシャルワーカー向け事業への展開を狙います。なお、出資金額や出資比率、本格導入時期、外販時の料金体系は参照した発表時点で非公開です。",
+      "publishedAt": "2027-01-02T02:20:00+09:00",
+      "kind": "ニュース",
+      "sources": [
+        {
+          "title": "JR東日本スタートアップ「脳科学スタートアップの『VIE』へ出資～鉄道現場を起点に、エッセンシャルワーカーの睡眠・コンディション改善へ～」（2026年12月11日）",
+          "url": "https://jrestartup.co.jp/news/2026/12/177571/"
+        },
+        {
+          "title": "JR東日本スタートアップ「脳科学スタートアップの『VIE』へ出資」（2026年12月11日・PR TIMES）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000397.000034286.html"
+        },
+        {
+          "title": "Wikimedia Commons「JRE Kuha-E233-7020 Cab.jpg」（MaedaAkihiko / CC BY-SA 4.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JRE_Kuha-E233-7020_Cab.jpg"
+        },
+        {
+          "title": "Wikimedia Commons「JR East Shinkansen lineup at Niigata Depot 201210.jpg」（Rsa / CC BY-SA 3.0）",
+          "url": "https://commons.wikimedia.org/wiki/File:JR_East_Shinkansen_lineup_at_Niigata_Depot_201210.jpg"
+        }
+      ],
+      "reading": {
+        "hook": "これまで個人の工夫に委ねられてきた夜勤・交代制の「仮眠と目覚め」を、JR東日本スタートアップはなぜ脳科学スタートアップへの出資で変えようとしているのでしょうか。",
+        "takeaways": [
+          "JR東日本スタートアップは2026年12月、ニューロテック企業のVIEへ出資し、夜勤・交代制社員の睡眠と疲労管理を科学的に支援します。",
+          "共同開発の仮眠デバイス「Neuro Sleeper」は夜勤実証で注意の途切れ抑制が統計的に確認され、国際学術誌『Clocks & Sleep』に掲載されました。",
+          "鉄道現場での本格活用を起点に、運輸・物流・医療・製造など他業界のエッセンシャルワーカー向けウェルビーイング事業への展開を目指します。"
+        ],
+        "action": "CVC出資のニュースを読むときは、「自社の切実な現場課題で実証→客観的な効果検証（論文等）→他業界へ横展開できる共通課題か」の3段階で事業の広がりを見てみましょう。",
+        "sections": [
+          {
+            "heading": "夜勤の「自己管理」を科学で支える出資",
+            "start": 0
+          },
+          {
+            "heading": "健康ビジョン2029と仮眠デバイスの実証成果",
+            "start": 2
+          },
+          {
+            "heading": "鉄道現場から他業界のエッセンシャルワーカーへ",
+            "start": 4
+          }
+        ],
+        "diagram": {
+          "type": "flow",
+          "title": "JR東日本スタートアップ×VIEの共創から事業化への流れ",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "現場の制約",
+              "text": "夜勤・交代制の仮眠と覚醒が個人の自己管理に依存"
+            },
+            {
+              "icon": "headphones",
+              "label": "実証と論文",
+              "text": "音と光の仮眠デバイスを実証、国際誌で有意な効果を確認"
+            },
+            {
+              "icon": "check",
+              "label": "出資と外販",
+              "text": "自社現場の本格活用から物流・医療など他業界へ展開"
+            }
+          ],
+          "caption": "自社の安全・健康経営の課題を起点に、実証と科学的検証を経て他業界向けの成長事業へ育てる共創モデルです。"
+        },
+        "figures": [
+          {
+            "after": 1,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/JRE_Kuha-E233-7020_Cab.jpg/960px-JRE_Kuha-E233-7020_Cab.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_Kuha-E233-7020_Cab.jpg",
+            "alt": "JR東日本E233系7000番台の運転台の様子",
+            "caption": "JR東日本E233系7000番台の運転台（2022年12月撮影）。列車運行の現場では高い集中力の維持が欠かせません。",
+            "sourceTitle": "Wikimedia Commons「JRE Kuha-E233-7020 Cab.jpg」",
+            "credit": "MaedaAkihiko / Wikimedia Commons（CC BY-SA 4.0）",
+            "commentary": "早朝・深夜を含む交代制勤務の現場では、仮眠後の「寝起きのだるさ（睡眠慣性）」を抑えて集中力を保つことが安全・安定輸送の土台になります。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 4.0 International",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "after": 3,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/JR_East_Shinkansen_lineup_at_Niigata_Depot_201210.jpg/960px-JR_East_Shinkansen_lineup_at_Niigata_Depot_201210.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_East_Shinkansen_lineup_at_Niigata_Depot_201210.jpg",
+            "alt": "新潟新幹線車両センターに並ぶJR東日本の新幹線車両",
+            "caption": "新潟新幹線車両センターの車両基地（2012年10月撮影）。車両・設備の保守や建設の現場も昼夜を問わず稼働します。",
+            "sourceTitle": "Wikimedia Commons「JR East Shinkansen lineup at Niigata Depot 201210.jpg」",
+            "credit": "Rsa / Wikimedia Commons（CC BY-SA 3.0）",
+            "commentary": "鉄道の建設・保守の夜勤現場で効果を検証したノウハウは、物流・製造・医療・警備など同じ交代制勤務を抱える他業界にもそのまま応用できます。",
+            "usage": "licensed",
+            "licenseTitle": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        ]
+      }
+    }
+  ]
+}
